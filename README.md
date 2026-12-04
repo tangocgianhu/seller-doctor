@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" alt="Seller Doctor: early warning, root-cause diagnosis and an owned action playbook for key strategic sellers" width="100%">
+  <img src="assets/banner_orange.png" alt="Seller Doctor: early warning, root-cause diagnosis and an owned action playbook for key strategic sellers" width="100%">
 </p>
 
 <p align="center">
@@ -103,13 +103,13 @@ Flagged sellers are split at random into a playbook group and a holdout. In the 
 
 ## The board a KAM would open on Monday
 
-<a href="https://tangocgianhu.github.io/seller-doctor/demo/"><img src="assets/demo_screenshot.png" alt="Seller Doctor triage board"></a>
+<a href="https://tangocgianhu.github.io/seller-doctor/demo/"><img src="assets/board_orange.png" alt="Seller Doctor triage board"></a>
 
 The [live demo](https://tangocgianhu.github.io/seller-doctor/demo/) is a static page built from the pipeline output: switch between *Recover* and *Grow*, filter by state, category or cause, click a seller to read the diagnosis and the recommended plan with its alternatives, and open the one-page brief.
 
 ## A case: eight weeks with one seller
 
-<a href="https://tangocgianhu.github.io/seller-doctor/demo/case.html"><img src="assets/case_screenshot.png" alt="Case study page: eight weeks with one strategic seller"></a>
+<a href="https://tangocgianhu.github.io/seller-doctor/demo/case.html"><img src="assets/case_orange.png" alt="Case study page: eight weeks with one strategic seller"></a>
 
 The [case study](https://tangocgianhu.github.io/seller-doctor/demo/case.html) follows S0538 through the documents the role produces in one cycle, all generated from the same run:
 

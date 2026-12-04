@@ -152,7 +152,7 @@ def run(cfg: SimConfig | None = None, out: Path = ROOT, make_figures: bool = Tru
         V.action_matrix(plan, D.CAUSE_LABEL, fig_dir / "06_action_matrix.png")
         V.did_figure(sub, treated, es, res, truth, cfg.treat_week, DID_WINDOW, fig_dir / "07_follow_up_uplift.png")
         V.banner(out / "assets" / "social_preview.png")
-        V.banner(out / "assets" / "banner.png", size=(12.8, 4.6), title_y=0.6)
+        V.banner(out / "assets" / "banner_orange.png", size=(12.8, 4.6), title_y=0.6)
         metrics["example_seller"] = ex.seller_id
         V.growth_headroom(growth, plays, fig_dir / "08_growth_headroom.png")
 
