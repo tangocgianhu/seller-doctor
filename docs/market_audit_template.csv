@@ -1,0 +1,3 @@
+audit_date,brand,category,platform,store_type,hero_sku,list_price_vnd,price_after_platform_voucher_vnd,shop_voucher,shipping_fee_vnd,free_ship_threshold_vnd,promised_delivery_days_hn,promised_delivery_days_hcm,rating,review_count,sold_count_shown,livestream_last_7d,affiliate_or_creator_content,notes
+YYYY-MM-DD,,,Shopee,Mall,,,,,,,,,,,,,,
+YYYY-MM-DD,,,TikTok Shop,Mall,,,,,,,,,,,,,,

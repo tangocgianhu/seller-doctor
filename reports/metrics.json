@@ -1,0 +1,29 @@
+{
+  "sellers": 600,
+  "flagged": 178,
+  "flagged_by_tier": {
+    "In decline": 97,
+    "Watch": 41,
+    "High": 40
+  },
+  "false_flags": 19,
+  "holdout_c_index": 0.732,
+  "diagnosis_accuracy": 0.987,
+  "gmv_at_stake_4w_m": 18872.2,
+  "recoverable_4w_m": 9374.7,
+  "did_uplift": 0.3325,
+  "did_ci": [
+    0.26,
+    0.4092
+  ],
+  "true_uplift": 0.3526,
+  "treated": 82,
+  "holdout": 82,
+  "pulse": {
+    "n_sellers": 600,
+    "declined": 97,
+    "share_below_today": 15.666666666666668,
+    "gmv_change": -0.15759793591768878
+  },
+  "example_seller": "S0538"
+}

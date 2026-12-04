@@ -1,0 +1,53 @@
+# Seller Doctor playbook
+# One entry per root cause. Effort is a 1-5 scale agreed with the owner team
+# (1 = a message from the KAM, 5 = a multi-team project). Expected recovery is
+# the share of the lost GMV we would plan to win back; treat it as a planning
+# assumption to be replaced by measured uplift after the first cohort.
+
+price_gap:
+  action: Price-match review and co-funded voucher on top SKUs
+  owner: Pricing & Vouchers
+  effort: 2
+  expected_recovery: 0.50
+  first_step: Pull the 20 SKUs with the widest gap vs. the cheapest rival listing; agree a 2-week voucher with the seller.
+  kpi: Price gap on top SKUs back under 3%
+
+stock_out:
+  action: Replenishment plan and move hero SKUs into fulfilment-by-platform
+  owner: Fulfilment / Warehouse
+  effort: 3
+  expected_recovery: 0.60
+  first_step: Share a weekly sell-through forecast for the top 30 SKUs; set reorder points with the seller's ops lead.
+  kpi: Top-SKU stock-out rate under 5%
+
+campaign_dropoff:
+  action: Re-enrol in mega-campaign calendar with a joint plan (slots, livestream, ads)
+  owner: Campaigns, Ads & Livestream
+  effort: 2
+  expected_recovery: 0.55
+  first_step: Walk the seller through the next two campaign briefs; reserve slots and a livestream window.
+  kpi: Campaign participation back above 70%
+
+slow_delivery:
+  action: Switch to a faster carrier lane or warehouse closer to demand
+  owner: Logistics
+  effort: 4
+  expected_recovery: 0.40
+  first_step: Compare promised vs. actual delivery days by province; propose a lane change for the slowest regions.
+  kpi: Median delivery time back to baseline
+
+rating_decline:
+  action: Review audit and after-sales fix list (packaging, listing accuracy, response time)
+  owner: Key Account Manager + Seller Quality
+  effort: 3
+  expected_recovery: 0.35
+  first_step: Tag the last 200 low-star reviews by theme; agree the top three fixes with the seller.
+  kpi: Shop rating back to 4.8+
+
+unclear:
+  action: Deep-dive call with the seller before any intervention
+  owner: Key Account Manager
+  effort: 1
+  expected_recovery: 0.0
+  first_step: Check external factors (brand-side stock, competitor launch, own-site promos) before acting.
+  kpi: Root cause confirmed within one week

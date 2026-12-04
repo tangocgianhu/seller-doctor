@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seller Doctor · triage board (concept demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --surface: #ffffff; --page: #f5f6f8; --line: #e7e9ee; --line-2: #d9dde4;
+    --ink: #1d2433; --ink-2: #5b6473; --ink-3: #8a919e;
+    --blue: #257de0; --loss: #dc3c3d; --neutral: #c3c8d1;
+    --c-price_gap: #257de0; --c-stock_out: #f47230; --c-campaign_dropoff: #00b894;
+    --c-slow_delivery: #f2a600; --c-rating_decline: #ee7fac; --c-unclear: #c3c8d1;
+    --s-decline: #dc3c3d; --s-high: #f18a59; --s-watch: #fbb315; --s-stable: #0aac23;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink);
+         background: var(--page); font-size: 14px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  header { background: #101826; color: #fff; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 28px; }
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; letter-spacing: -0.01em; }
+  .brand svg { display: block; }
+  .tag { font-size: 12px; font-weight: 500; color: #b7c1d1; border: 1px solid #2c3a52; background: #1b2638;
+         padding: 4px 10px; border-radius: 999px; }
+  .top a { color: #b7c1d1; font-size: 13px; }
+  .hero { padding: 8px 0 30px; max-width: 980px; }
+  .hero h1 { font-size: 26px; line-height: 1.25; margin: 0 0 8px; letter-spacing: -0.015em; }
+  .hero p { color: #b7c1d1; margin: 0; font-size: 15px; }
+  .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: -1px; transform: translateY(-18px); }
+  .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+  .kpi .k { font-size: 12px; color: var(--ink-2); }
+  .kpi .v { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin-top: 2px; }
+  .kpi .d { font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; }
+  .chip { border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); border-radius: 999px;
+          padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .chip .dot { width: 8px; height: 8px; border-radius: 50%; }
+  select { font: inherit; font-size: 13px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); }
+  .spacer { flex: 1; }
+  .count { color: var(--ink-2); font-size: 13px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .table-wrap { max-height: 760px; overflow: auto; }
+  table { width: 100%; border-collapse: collapse; }
+  th { position: sticky; top: 0; background: var(--surface); text-align: left; font-size: 12px; font-weight: 500;
+       color: var(--ink-2); padding: 10px 12px; border-bottom: 1px solid var(--line); cursor: pointer; white-space: nowrap; }
+  th.num, td.num { text-align: right; }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  tr.row { cursor: pointer; }
+  tr.row:hover td { background: #f8f9fb; }
+  tr.row.sel td { background: #eef4fc; }
+  .sid { font-weight: 600; }
+  .sub { color: var(--ink-2); font-size: 12px; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; white-space: nowrap; }
+  .pill i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+  .risk { display: flex; align-items: center; gap: 8px; }
+  .risk .bar { width: 64px; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+  .risk .bar span { display: block; height: 100%; background: var(--ink); border-radius: 3px; }
+  .cause { display: inline-flex; align-items: center; gap: 7px; }
+  .cause i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  .detail { padding: 18px 20px 20px; position: sticky; top: 16px; }
+  .detail h2 { margin: 0; font-size: 18px; letter-spacing: -0.01em; }
+  .meta { color: var(--ink-2); font-size: 13px; margin-top: 2px; }
+  .section { margin-top: 18px; }
+  .section h3 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); margin: 0 0 8px; }
+  .chart { position: relative; }
+  .tip { position: absolute; pointer-events: none; background: var(--ink); color: #fff; font-size: 12px; padding: 6px 8px;
+         border-radius: 6px; white-space: nowrap; transform: translate(-50%, -110%); opacity: 0; transition: opacity .08s; }
+  .legs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .leg { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  .leg .k { font-size: 12px; color: var(--ink-2); }
+  .leg .v { font-size: 18px; font-weight: 700; }
+  .sig { display: grid; grid-template-columns: 150px 1fr 48px; align-items: center; gap: 10px; font-size: 13px; padding: 3px 0; }
+  .sig .track { position: relative; height: 10px; }
+  .sig .track .zero { position: absolute; left: 75%; top: -3px; bottom: -3px; width: 1px; background: var(--ink-3); }
+  .sig .track span { position: absolute; top: 0; height: 10px; border-radius: 3px; }
+  .sig .val { text-align: right; font-variant-numeric: tabular-nums; }
+  .rx { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; background: #fbfcfd; }
+  .rx .act { font-weight: 600; font-size: 15px; }
+  .rx dl { display: grid; grid-template-columns: 110px 1fr; gap: 6px 12px; margin: 12px 0 0; font-size: 13px; }
+  .rx dt { color: var(--ink-2); }
+  .rx dd { margin: 0; }
+  .effort { display: inline-flex; gap: 3px; vertical-align: middle; margin-right: 6px; }
+  .effort b { width: 10px; height: 10px; border-radius: 2px; background: var(--line-2); }
+  .effort b.on { background: var(--ink); }
+  footer { color: var(--ink-3); font-size: 12px; padding: 28px 0 40px; }
+  @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } .kpis { grid-template-columns: repeat(2, 1fr); } .detail { position: static; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#1b2638"/><path d="M4 15h4l2.5-6 4 10 2.5-5H22" fill="none" stroke="#257de0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Seller Doctor <span class="tag">Concept demo · synthetic data</span>
+      </div>
+      <a href="https://github.com/tangocgianhu/seller-doctor">View the code on GitHub</a>
+    </div>
+    <div class="hero">
+      <h1>Which strategic sellers are slipping, why, and who fixes it this week</h1>
+      <p>Triage board as of <span id="wk"></span>. Click any seller to see the diagnosis and the recommended action.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="kpis" id="kpis"></div>
+
+  <div class="controls" id="controls">
+    <div id="tierChips"></div>
+    <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+    <select id="cause" aria-label="Root cause"><option value="">All root causes</option></select>
+    <span class="spacer"></span>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="grid">
+    <div class="card table-wrap">
+      <table>
+        <thead><tr>
+          <th data-k="id">Seller</th>
+          <th data-k="tier">State</th>
+          <th data-k="risk">Risk, next 12 wks</th>
+          <th data-k="cause">Primary cause</th>
+          <th data-k="stake" class="num">At stake / 4 wks</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="card detail" id="detail"></div>
+  </div>
+
+  <footer>
+    All sellers, figures and outcomes on this page are generated by <code>seller_doctor.simulate</code>. They illustrate the workflow and say nothing about any real marketplace or seller.
+    Model checks on this synthetic run: held-out C-index <span id="ci"></span>, root-cause match <span id="acc"></span>, follow-up uplift measured <span id="upl"></span> vs. planted <span id="tru"></span>.
+  </footer>
+</main>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  const D = window.SD, S = D.sellers, C = D.causes;
+  const TIERS = [["In decline", "--s-decline"], ["High", "--s-high"], ["Watch", "--s-watch"]];
+  const tierVar = Object.fromEntries(TIERS);
+  const SIG = { price_gap: "Price gap", oos_rate: "Stock-outs", campaign_rate: "Campaign participation", ship_days: "Delivery time", rating: "Rating" };
+  const SIG_CAUSE = { price_gap: "price_gap", oos_rate: "stock_out", campaign_rate: "campaign_dropoff", ship_days: "slow_delivery", rating: "rating_decline" };
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const vnd = m => Math.abs(m) >= 1000 ? (m / 1000).toFixed(1) + "bn" : Math.round(m) + "m";
+  const pct = x => (x >= 0 ? "+" : "") + Math.round(x * 100) + "%";
+  const el = (t, a = {}, h = "") => { const e = document.createElement(t); Object.assign(e, a); e.innerHTML = h; return e; };
+
+  document.getElementById("wk").textContent = "week " + D.meta.score_week;
+  document.getElementById("ci").textContent = D.meta.c_index.toFixed(2);
+  document.getElementById("acc").textContent = Math.round(D.meta.accuracy * 100) + "%";
+  document.getElementById("upl").textContent = pct(D.meta.uplift);
+  document.getElementById("tru").textContent = pct(D.meta.truth);
+
+  // KPI row
+  const by = t => S.filter(s => s.tier === t).length;
+  const stake = S.reduce((a, s) => a + s.stake, 0), rec = S.reduce((a, s) => a + s.rec, 0);
+  const quick = S.filter(s => s.effort <= 2 && s.cause !== "unclear").length;
+  const kpis = [
+    ["Sellers monitored", D.meta.sellers, "each against its own baseline"],
+    ["Flagged this week", S.length, `${by("In decline")} in decline · ${by("High")} high · ${by("Watch")} watch`],
+    ["GMV at stake", "VND " + vnd(stake), "per 4 weeks vs. baseline"],
+    ["Recoverable", "VND " + vnd(rec), "if the playbook lands as planned"],
+    ["Quick wins", quick, "sellers fixable by one team"],
+  ];
+  const K = document.getElementById("kpis");
+  kpis.forEach(([k, v, d]) => K.append(el("div", { className: "kpi" }, `<div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div>`)));
+
+  // filters
+  const state = { tiers: new Set(TIERS.map(t => t[0])), cat: "", cause: "", sort: "stake", dir: -1, sel: null };
+  const chips = document.getElementById("tierChips");
+  chips.style.display = "flex"; chips.style.gap = "8px";
+  TIERS.forEach(([t, v]) => {
+    const b = el("button", { className: "chip", type: "button" }, `<span class="dot" style="background:var(${v})"></span>${t}`);
+    b.setAttribute("aria-pressed", "true");
+    b.onclick = () => { state.tiers.has(t) ? state.tiers.delete(t) : state.tiers.add(t); b.setAttribute("aria-pressed", state.tiers.has(t)); render(); };
+    chips.append(b);
+  });
+  const catSel = document.getElementById("cat"), causeSel = document.getElementById("cause");
+  [...new Set(S.map(s => s.cat))].sort().forEach(c => catSel.append(el("option", { value: c, textContent: c })));
+  Object.entries(C).forEach(([k, v]) => causeSel.append(el("option", { value: k, textContent: v })));
+  catSel.onchange = () => { state.cat = catSel.value; render(); };
+  causeSel.onchange = () => { state.cause = causeSel.value; render(); };
+  document.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => {
+    const k = th.dataset.k; state.dir = state.sort === k ? -state.dir : -1; state.sort = k; render();
+  });
+
+  function rows() {
+    const order = { "In decline": 3, High: 2, Watch: 1 };
+    return S.filter(s => state.tiers.has(s.tier) && (!state.cat || s.cat === state.cat) && (!state.cause || s.cause === state.cause))
+      .sort((a, b) => {
+        const k = state.sort;
+        const va = k === "tier" ? order[a.tier] : a[k], vb = k === "tier" ? order[b.tier] : b[k];
+        return (va > vb ? 1 : va < vb ? -1 : 0) * state.dir;
+      });
+  }
+
+  function render() {
+    const R = rows(), T = document.getElementById("rows");
+    T.innerHTML = "";
+    document.getElementById("count").textContent = `${R.length} sellers`;
+    R.forEach(s => {
+      const tr = el("tr", { className: "row" + (s.id === state.sel ? " sel" : "") }, `
+        <td><div class="sid">${s.id}</div><div class="sub">${s.cat} · ${s.seg}</div></td>
+        <td><span class="pill"><i style="background:var(${tierVar[s.tier]})"></i>${s.tier}</span></td>
+        <td>${s.dw ? `<span class="sub">declined wk ${s.dw}</span>` : `<div class="risk"><div class="bar"><span style="width:${Math.round(s.risk * 100)}%"></span></div>${Math.round(s.risk * 100)}%</div>`}</td>
+        <td><span class="cause"><i style="background:var(--c-${s.cause})"></i>${C[s.cause]}</span></td>
+        <td class="num">${vnd(s.stake)}</td>`);
+      tr.onclick = () => { state.sel = s.id; render(); };
+      T.append(tr);
+    });
+    if (!R.find(s => s.id === state.sel)) state.sel = R.length ? R[0].id : null;
+    if (R.length) T.querySelectorAll("tr").forEach((tr, i) => tr.classList.toggle("sel", R[i].id === state.sel));
+    detail(S.find(s => s.id === state.sel));
+  }
+
+  function lineChart(s) {
+    const W = 560, H = 170, pl = 40, pr = 12, pt = 10, pb = 24;
+    const y = s.gmv, n = y.length, max = Math.max(...y, s.base) * 1.12;
+    const X = i => pl + (i / (n - 1)) * (W - pl - pr), Y = v => pt + (1 - v / max) * (H - pt - pb);
+    const path = y.map((v, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1)).join(" ");
+    const ticks = [0, max / 2, max].map(v => `<line x1="${pl}" x2="${W - pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css("--line")}"/><text x="${pl - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="${css("--ink-2")}">${Math.round(v)}</text>`).join("");
+    const xt = [1, 10, 20, 30, 40].map(w => `<text x="${X(w - 1)}" y="${H - 6}" text-anchor="${w === 1 ? "start" : w === 40 ? "end" : "middle"}" font-size="11" fill="${css("--ink-2")}">wk ${w}</text>`).join("");
+    return `<div class="chart" id="lc"><svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Weekly GMV for ${s.id}">
+      ${ticks}${xt}
+      <rect x="${X(4)}" y="${pt}" width="${X(15) - X(4)}" height="${H - pt - pb}" fill="${css("--page")}"/>
+      <text x="${X(4) + 6}" y="${pt + 13}" font-size="11" fill="${css("--ink-2")}">baseline</text>
+      <line x1="${X(4)}" x2="${X(n - 1)}" y1="${Y(s.base)}" y2="${Y(s.base)}" stroke="${css("--ink-3")}" stroke-dasharray="3 3"/>
+      <path d="${path}" fill="none" stroke="${css("--blue")}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <line id="cx" y1="${pt}" y2="${H - pb}" stroke="${css("--ink-3")}" opacity="0"/>
+      <circle id="cd" r="4.5" fill="${css("--blue")}" stroke="#fff" stroke-width="2" opacity="0"/>
+      <rect id="hit" x="${pl}" y="0" width="${W - pl - pr}" height="${H}" fill="transparent"/>
+    </svg><div class="tip" id="tip"></div></div>`;
+  }
+
+  function wireChart(s) {
+    const svg = document.querySelector("#lc svg"), hit = svg.querySelector("#hit"), tip = document.getElementById("tip");
+    const cx = svg.querySelector("#cx"), cd = svg.querySelector("#cd");
+    const W = 560, H = 170, pl = 40, pr = 12, pt = 10, pb = 24, n = s.gmv.length, max = Math.max(...s.gmv, s.base) * 1.12;
+    const X = i => pl + (i / (n - 1)) * (W - pl - pr), Y = v => pt + (1 - v / max) * (H - pt - pb);
+    hit.onmousemove = e => {
+      const r = svg.getBoundingClientRect(), sx = (e.clientX - r.left) * (W / r.width);
+      const i = Math.max(0, Math.min(n - 1, Math.round((sx - pl) / (W - pl - pr) * (n - 1))));
+      cx.setAttribute("x1", X(i)); cx.setAttribute("x2", X(i)); cx.setAttribute("opacity", 1);
+      cd.setAttribute("cx", X(i)); cd.setAttribute("cy", Y(s.gmv[i])); cd.setAttribute("opacity", 1);
+      tip.style.left = (X(i) / W * r.width) + "px"; tip.style.top = (Y(s.gmv[i]) / H * r.height) + "px";
+      tip.textContent = `Week ${i + 1} · VND ${Math.round(s.gmv[i])}m (${pct(s.gmv[i] / s.base - 1)} vs. baseline)`;
+      tip.style.opacity = 1;
+    };
+    hit.onmouseleave = () => { tip.style.opacity = 0; cx.setAttribute("opacity", 0); cd.setAttribute("opacity", 0); };
+  }
+
+  function detail(s) {
+    const box = document.getElementById("detail");
+    if (!s) { box.innerHTML = `<p class="meta">No sellers match these filters.</p>`; return; }
+    const legs = [["Traffic", s.legs.traffic], ["Conversion", s.legs.conversion], ["Basket size", s.legs.basket]];
+    const sig = Object.entries(s.signals).map(([k, v]) => [k, Math.expm1(v)]).sort((a, b) => a[1] - b[1]);
+    const worst = sig[0][0];
+    const scale = Math.max(0.3, ...sig.map(d => Math.abs(d[1])));
+    const sigRows = sig.map(([k, v]) => {
+      const w = Math.abs(v) / scale * 75, left = v < 0 ? 75 - w : 75;
+      const col = k === worst && s.cause !== "unclear" ? `var(--c-${SIG_CAUSE[k]})` : "var(--neutral)";
+      return `<div class="sig"><span>${SIG[k]}</span><div class="track"><span style="left:${left}%;width:${Math.max(w, 0.6)}%;background:${col}"></span><div class="zero"></div></div><span class="val">${pct(v)}</span></div>`;
+    }).join("");
+    const eff = [1, 2, 3, 4, 5].map(i => `<b class="${i <= s.effort ? "on" : ""}"></b>`).join("");
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+        <div><h2>${s.id}</h2><div class="meta">${s.cat} · ${s.seg}</div></div>
+        <span class="pill" style="font-size:13px"><i style="background:var(${tierVar[s.tier]})"></i>${s.dw ? `In decline since wk ${s.dw}` : `${s.tier} · ${Math.round(s.risk * 100)}% risk of decline in 12 wks`}</span>
+      </div>
+      <div class="section"><h3>Weekly GMV, seasonally adjusted (VND m)</h3>${lineChart(s)}</div>
+      <div class="section"><h3>Where the change came from · GMV ${pct(s.now / s.base - 1)}</h3>
+        <div class="legs">${legs.map(([k, v]) => `<div class="leg"><div class="k">${k}</div><div class="v" style="color:${v < -0.05 ? "var(--loss)" : "var(--ink)"}">${pct(Math.expm1(v))}</div></div>`).join("")}</div>
+      </div>
+      <div class="section"><h3>Operational signals behind it</h3>${sigRows}</div>
+      <div class="section"><h3>Prescription</h3>
+        <div class="rx">
+          <div class="act">${s.action}</div>
+          <dl>
+            <dt>Root cause</dt><dd><span class="cause"><i style="background:var(--c-${s.cause})"></i>${C[s.cause]}</span></dd>
+            <dt>Owner</dt><dd>${s.owner}</dd>
+            <dt>Effort</dt><dd><span class="effort">${eff}</span>${s.effort} of 5</dd>
+            <dt>First step</dt><dd>${s.first_step}</dd>
+            <dt>Success KPI</dt><dd>${s.kpi}</dd>
+            <dt>At stake</dt><dd>VND ${vnd(s.stake)} per 4 weeks · plan to recover ${vnd(s.rec)}</dd>
+          </dl>
+        </div>
+      </div>`;
+    wireChart(s);
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

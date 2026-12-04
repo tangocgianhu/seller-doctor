@@ -1,0 +1,601 @@
+seller_id,category,seller_tier,tier,risk_12w,decline_week,primary_cause,gmv_base_wk,gmv_recent_wk,traffic,conversion,basket
+S0585,Beauty,Preferred+,In decline,1.0,29.0,price_gap,63.5241,35.8656,-0.1874,-0.4336,0.0493
+S0538,Electronics,Mall Official,In decline,1.0,33.0,campaign_dropoff,298.6256,148.116,-0.782,0.0046,0.0763
+S0529,Electronics,Preferred+,In decline,1.0,26.0,price_gap,102.2657,50.8695,-0.2729,-0.4486,0.0231
+S0047,Beauty,Preferred+,In decline,1.0,36.0,rating_decline,40.5359,22.1333,-0.2925,-0.4236,0.111
+S0054,Electronics,Mall Official,In decline,1.0,23.0,price_gap,244.6508,141.7316,-0.1554,-0.4802,0.0898
+S0436,Beauty,Preferred+,In decline,1.0,22.0,price_gap,84.8053,46.8674,-0.2003,-0.4291,0.0364
+S0466,Electronics,Mall Official,In decline,1.0,26.0,price_gap,267.6065,157.2119,-0.2676,-0.3969,0.1326
+S0067,Electronics,Preferred+,In decline,1.0,36.0,stock_out,83.2313,51.3094,0.0574,-0.4638,-0.0773
+S0245,Beauty,Mall Official,In decline,1.0,23.0,price_gap,118.8311,55.4594,-0.2535,-0.5603,0.0518
+S0225,Fashion,Preferred+,In decline,1.0,28.0,price_gap,28.8272,16.4896,-0.1758,-0.4193,0.0365
+S0121,Beauty,Mall Flagship,In decline,1.0,27.0,price_gap,100.9982,48.222,-0.2561,-0.5151,0.032
+S0255,Electronics,Preferred+,In decline,1.0,21.0,stock_out,138.4193,68.7865,-0.0727,-0.5105,-0.1161
+S0205,Fashion,Preferred+,In decline,1.0,26.0,price_gap,44.7586,22.7566,-0.2688,-0.4911,0.0835
+S0061,Fashion,Mall Official,In decline,1.0,40.0,stock_out,77.2986,38.5079,-0.0457,-0.5083,-0.1429
+S0018,Home & Living,Mall Flagship,In decline,1.0,38.0,stock_out,160.0499,86.5265,-0.0337,-0.4623,-0.119
+S0026,Fashion,Mall Flagship,In decline,1.0,27.0,rating_decline,45.7613,24.631,-0.2675,-0.3582,0.0062
+S0261,Beauty,Preferred+,In decline,1.0,33.0,price_gap,62.073,43.0843,-0.1901,-0.251,0.076
+S0318,Electronics,Preferred+,In decline,1.0,29.0,stock_out,87.4141,47.1116,0.0206,-0.518,-0.1208
+S0060,Fashion,Mall Flagship,In decline,1.0,34.0,stock_out,140.9518,66.6946,-0.0599,-0.4821,-0.2063
+S0501,Fashion,Preferred+,In decline,1.0,36.0,stock_out,61.5901,34.6742,0.0694,-0.5353,-0.1086
+S0470,Home & Living,Preferred+,High,1.0,,price_gap,13.7193,9.1905,-0.1597,-0.2978,0.0568
+S0085,Mom & Baby,Mall Flagship,In decline,1.0,32.0,campaign_dropoff,49.7748,26.529,-0.637,-0.0311,0.0388
+S0113,Beauty,Preferred+,In decline,1.0,29.0,price_gap,96.9755,59.1285,-0.159,-0.4101,0.0744
+S0031,Fashion,Preferred+,High,1.0,,price_gap,30.0,20.9948,-0.1619,-0.2537,0.0586
+S0196,Fashion,Preferred+,In decline,1.0,23.0,stock_out,51.5074,29.5047,0.0132,-0.4659,-0.1044
+S0006,Mom & Baby,Mall Official,In decline,1.0,32.0,campaign_dropoff,57.8003,32.9499,-0.6811,0.0819,0.0372
+S0559,Beauty,Preferred+,In decline,1.0,32.0,campaign_dropoff,48.4927,26.2599,-0.4974,-0.1835,0.0676
+S0224,Fashion,Preferred+,High,1.0,,price_gap,30.9523,16.7499,-0.184,-0.5015,0.0715
+S0119,Electronics,Preferred+,In decline,1.0,24.0,stock_out,257.8837,154.3715,0.0223,-0.4121,-0.1234
+S0507,Electronics,Mall Flagship,In decline,1.0,33.0,price_gap,276.5636,163.9731,-0.1137,-0.4623,0.0533
+S0322,Beauty,Mall Official,In decline,1.0,37.0,price_gap,22.8623,14.7763,-0.1567,-0.324,0.0442
+S0053,Beauty,Preferred+,In decline,1.0,25.0,rating_decline,33.6493,19.9777,-0.2039,-0.3088,-0.0087
+S0097,Beauty,Preferred+,In decline,1.0,29.0,rating_decline,55.5828,32.0431,-0.1559,-0.4316,0.0367
+S0500,Beauty,Mall Flagship,In decline,1.0,35.0,rating_decline,187.4903,103.8397,-0.247,-0.3995,0.0556
+S0093,Fashion,Mall Official,In decline,1.0,33.0,rating_decline,47.9974,26.951,-0.1781,-0.4741,0.0751
+S0363,Electronics,Mall Flagship,In decline,1.0,29.0,campaign_dropoff,103.5595,50.0452,-0.7149,-0.119,0.1066
+S0593,Mom & Baby,Preferred+,In decline,1.0,32.0,stock_out,27.2494,16.1284,-0.0179,-0.4382,-0.0683
+S0235,Beauty,Mall Official,In decline,1.0,33.0,stock_out,97.7138,64.955,0.0669,-0.3824,-0.0929
+S0173,Fashion,Mall Official,In decline,1.0,38.0,price_gap,70.1543,41.4657,-0.1698,-0.3743,0.0182
+S0551,Fashion,Mall Official,In decline,1.0,37.0,price_gap,91.865,59.8423,-0.0805,-0.411,0.0629
+S0331,Fashion,Mall Official,In decline,1.0,27.0,stock_out,126.3247,81.3261,0.0181,-0.3702,-0.0883
+S0534,Home & Living,Preferred+,In decline,1.0,39.0,rating_decline,19.9118,11.5984,-0.169,-0.3879,0.0164
+S0519,Electronics,Preferred+,In decline,1.0,35.0,campaign_dropoff,268.805,148.8234,-0.6321,-0.0257,0.0666
+S0511,Home & Living,Mall Flagship,In decline,1.0,39.0,stock_out,99.3567,57.3587,-0.0196,-0.4117,-0.1181
+S0081,Beauty,Mall Flagship,In decline,1.0,28.0,rating_decline,82.2016,51.2418,-0.2734,-0.3066,0.1074
+S0561,Fashion,Preferred+,In decline,1.0,36.0,rating_decline,22.4965,14.2081,-0.1427,-0.4194,0.1025
+S0239,Fashion,Mall Official,In decline,1.0,36.0,price_gap,137.3299,85.0277,-0.2135,-0.3606,0.0947
+S0174,Beauty,Preferred+,In decline,1.0,23.0,price_gap,66.7473,41.442,-0.1584,-0.3927,0.0744
+S0455,Fashion,Preferred+,In decline,0.9999,38.0,stock_out,31.7277,20.1514,-0.0957,-0.294,-0.0642
+S0494,Fashion,Preferred+,High,0.9999,,campaign_dropoff,22.6844,12.7816,-0.6135,-0.0371,0.077
+S0344,Fashion,Preferred+,High,0.9999,,stock_out,76.6059,45.7701,-0.0062,-0.401,-0.1078
+S0440,Beauty,Mall Flagship,In decline,0.9999,39.0,price_gap,71.2573,41.7483,-0.2002,-0.395,0.0606
+S0005,Electronics,Mall Flagship,In decline,0.9999,30.0,price_gap,339.4037,238.0274,-0.1074,-0.305,0.0576
+S0562,Beauty,Mall Official,In decline,0.9999,34.0,price_gap,91.1138,58.5564,-0.1171,-0.3561,0.0311
+S0154,Home & Living,Mall Official,In decline,0.9999,39.0,campaign_dropoff,125.8747,72.6152,-0.5015,-0.0795,0.0309
+S0423,Beauty,Mall Official,In decline,0.9999,35.0,rating_decline,43.664,27.7377,-0.1467,-0.4063,0.0992
+S0299,Home & Living,Preferred+,In decline,0.9998,33.0,price_gap,28.576,19.9078,-0.1083,-0.2382,-0.0149
+S0564,Beauty,Mall Official,In decline,0.9998,31.0,rating_decline,121.5585,73.9699,-0.1292,-0.4114,0.0438
+S0392,Home & Living,Mall Flagship,High,0.9998,,stock_out,48.0201,29.1256,-0.0084,-0.352,-0.1396
+S0197,Beauty,Mall Official,In decline,0.9997,36.0,stock_out,73.1098,46.7457,0.0186,-0.4058,-0.06
+S0148,Fashion,Mall Flagship,High,0.9997,,stock_out,172.1381,112.7691,-0.0349,-0.3921,0.004
+S0268,Electronics,Preferred+,In decline,0.9997,37.0,price_gap,55.1081,34.9186,-0.1532,-0.3503,0.0472
+S0278,Home & Living,Mall Flagship,In decline,0.9997,34.0,price_gap,75.0938,49.0392,-0.1214,-0.3122,0.0075
+S0106,Electronics,Mall Official,In decline,0.9997,40.0,campaign_dropoff,118.7006,65.1396,-0.4133,-0.2749,0.0882
+S0219,Beauty,Mall Official,In decline,0.9996,25.0,rating_decline,62.5396,40.8343,-0.1385,-0.3461,0.0583
+S0034,Beauty,Mall Official,In decline,0.9993,28.0,rating_decline,80.1458,52.5528,-0.1674,-0.3101,0.0555
+S0329,Beauty,Preferred+,High,0.9985,,rating_decline,25.1186,17.1485,-0.05,-0.3893,0.0576
+S0567,Beauty,Mall Official,High,0.9976,,stock_out,50.2658,39.9699,0.0329,-0.2515,-0.0107
+S0199,Mom & Baby,Preferred+,In decline,0.9973,24.0,stock_out,131.8885,72.726,-0.042,-0.4306,-0.1226
+S0334,Beauty,Preferred+,High,0.9972,,campaign_dropoff,105.1752,69.6273,-0.448,-0.0418,0.0773
+S0141,Home & Living,Mall Official,In decline,0.9966,26.0,stock_out,94.0459,58.9379,-0.0712,-0.341,-0.0552
+S0350,Electronics,Preferred+,In decline,0.9965,33.0,stock_out,76.7157,53.17,0.118,-0.3975,-0.0872
+S0087,Fashion,Preferred+,In decline,0.9945,40.0,stock_out,45.0226,30.0927,0.1046,-0.3932,-0.1144
+S0211,Electronics,Preferred+,In decline,0.9944,27.0,price_gap,62.9437,53.1006,-0.0787,-0.2143,0.1229
+S0195,Beauty,Mall Flagship,In decline,0.9934,39.0,campaign_dropoff,338.1682,214.2091,-0.4754,-0.0147,0.0336
+S0574,Mom & Baby,Preferred+,In decline,0.9924,40.0,price_gap,19.1233,12.0041,-0.191,-0.2497,-0.0249
+S0045,Fashion,Mall Official,High,0.9908,,stock_out,30.337,19.8378,0.0202,-0.4033,-0.0416
+S0043,Fashion,Preferred+,In decline,0.9905,35.0,price_gap,144.9006,99.6685,-0.1155,-0.2967,0.038
+S0124,Fashion,Mall Flagship,In decline,0.9902,26.0,campaign_dropoff,49.361,32.6084,-0.5325,0.0716,0.0463
+S0419,Fashion,Mall Official,High,0.99,,price_gap,53.7216,40.7253,-0.116,-0.2015,0.0405
+S0503,Home & Living,Mall Official,In decline,0.9895,35.0,price_gap,69.0139,47.7664,-0.0637,-0.3117,0.0074
+S0236,Beauty,Mall Flagship,In decline,0.989,26.0,stock_out,159.0785,121.5963,0.0497,-0.2662,-0.0523
+S0576,Beauty,Mall Official,High,0.9873,,campaign_dropoff,133.2355,98.2018,-0.3118,-0.0766,0.0833
+S0204,Beauty,Mall Official,High,0.9842,,price_gap,32.9635,28.7274,-0.0968,-0.1534,0.1126
+S0497,Mom & Baby,Mall Flagship,In decline,0.9839,40.0,price_gap,56.155,35.085,-0.1544,-0.3157,-0.0002
+S0516,Fashion,Preferred+,In decline,0.9828,40.0,rating_decline,35.6937,24.0559,-0.1795,-0.2782,0.0631
+S0145,Electronics,Preferred+,In decline,0.9823,38.0,stock_out,179.0146,113.3287,-0.006,-0.3288,-0.1224
+S0563,Fashion,Preferred+,In decline,0.9822,29.0,slow_delivery,32.1497,21.785,-0.0281,-0.461,0.1
+S0389,Home & Living,Mall Flagship,High,0.9783,,stock_out,61.3463,47.8453,0.0208,-0.2221,-0.0473
+S0330,Beauty,Preferred+,High,0.978,,rating_decline,62.7682,47.3898,-0.0792,-0.284,0.0821
+S0441,Fashion,Mall Official,In decline,0.9756,25.0,stock_out,62.1403,45.0196,0.1041,-0.3622,-0.0642
+S0056,Beauty,Preferred+,In decline,0.9744,40.0,campaign_dropoff,19.2788,11.728,-0.4164,-0.1171,0.0364
+S0591,Fashion,Mall Flagship,In decline,0.9716,31.0,slow_delivery,119.6233,71.2657,-0.0317,-0.5495,0.0632
+S0553,Beauty,Preferred+,High,0.9694,,stock_out,35.3292,26.2895,0.0348,-0.2579,-0.0724
+S0013,Electronics,Preferred+,High,0.9562,,price_gap,54.3951,43.2783,-0.1048,-0.1865,0.0627
+S0253,Beauty,Mall Official,High,0.9503,,stock_out,68.787,52.321,0.0659,-0.2981,-0.0415
+S0495,Home & Living,Mall Official,In decline,0.948,35.0,rating_decline,57.0385,37.66,-0.1092,-0.3184,0.0125
+S0510,Electronics,Mall Official,High,0.947,,rating_decline,105.034,74.682,-0.0718,-0.3306,0.0614
+S0549,Fashion,Mall Flagship,High,0.9349,,price_gap,95.3178,72.5262,-0.0898,-0.2226,0.0391
+S0112,Mom & Baby,Mall Flagship,In decline,0.9174,40.0,slow_delivery,217.6374,133.7541,-0.027,-0.4467,-0.0132
+S0260,Electronics,Mall Flagship,High,0.9168,,stock_out,164.8119,139.521,0.0094,-0.1623,-0.0137
+S0578,Fashion,Preferred+,In decline,0.9108,31.0,slow_delivery,72.9018,47.1255,-0.0023,-0.5229,0.0889
+S0353,Beauty,Preferred+,In decline,0.9006,25.0,slow_delivery,47.9191,36.0516,0.0354,-0.4219,0.1019
+S0314,Home & Living,Mall Official,In decline,0.8753,32.0,price_gap,22.3376,15.3676,-0.0615,-0.3256,0.0131
+S0416,Home & Living,Mall Official,High,0.862,,rating_decline,42.2701,35.7533,-0.0463,-0.2196,0.0984
+S0220,Home & Living,Mall Official,In decline,0.8505,30.0,slow_delivery,27.2777,18.7938,0.0528,-0.5261,0.1008
+S0414,Fashion,Mall Official,In decline,0.8489,36.0,price_gap,354.7549,311.7088,-0.1094,-0.1085,0.0886
+S0252,Fashion,Mall Official,In decline,0.8472,37.0,price_gap,93.3264,66.1913,-0.0979,-0.2835,0.0378
+S0038,Beauty,Preferred+,High,0.8344,,slow_delivery,63.3025,45.7634,0.0345,-0.4261,0.0671
+S0381,Beauty,Mall Official,High,0.8297,,price_gap,149.4659,124.0007,-0.0424,-0.1886,0.0442
+S0325,Mom & Baby,Mall Official,In decline,0.8268,25.0,slow_delivery,62.4678,39.9358,0.0439,-0.5345,0.0432
+S0546,Electronics,Mall Official,High,0.8253,,stock_out,201.3146,132.8407,-0.0008,-0.3582,-0.0567
+S0293,Home & Living,Mall Official,In decline,0.8079,28.0,slow_delivery,23.5724,16.8651,-0.0295,-0.3462,0.0408
+S0070,Beauty,Preferred+,High,0.7864,,slow_delivery,22.9104,16.7705,0.0,-0.4089,0.0969
+S0058,Electronics,Mall Official,High,0.7796,,slow_delivery,126.0831,95.4426,0.0187,-0.3233,0.0262
+S0296,Mom & Baby,Preferred+,In decline,0.7703,30.0,slow_delivery,11.6666,7.6907,0.0087,-0.3709,-0.0546
+S0027,Fashion,Preferred+,In decline,0.7661,31.0,slow_delivery,130.1361,100.8025,0.0692,-0.4232,0.0987
+S0401,Electronics,Preferred+,High,0.7621,,slow_delivery,59.9135,40.7133,0.005,-0.4251,0.0337
+S0512,Home & Living,Preferred+,In decline,0.7375,32.0,campaign_dropoff,24.9425,19.9873,-0.2926,0.042,0.0291
+S0526,Fashion,Preferred+,In decline,0.7298,37.0,slow_delivery,44.5387,30.1231,-0.0501,-0.3813,0.0403
+S0216,Electronics,Preferred+,High,0.7229,,rating_decline,96.3023,77.693,-0.0286,-0.293,0.1069
+S0133,Electronics,Preferred+,In decline,0.7154,26.0,slow_delivery,71.5308,46.799,0.0492,-0.5333,0.0598
+S0210,Beauty,Preferred+,High,0.7098,,campaign_dropoff,93.0577,74.8557,-0.2425,-0.0657,0.0905
+S0403,Beauty,Preferred+,High,0.6968,,campaign_dropoff,50.2925,41.3428,-0.2473,-0.0062,0.0576
+S0394,Home & Living,Preferred+,High,0.6915,,slow_delivery,35.718,24.4763,-0.0316,-0.4128,0.0664
+S0150,Mom & Baby,Mall Official,In decline,0.6767,38.0,slow_delivery,17.7576,11.811,0.0207,-0.473,0.0444
+S0126,Beauty,Mall Official,High,0.6518,,price_gap,108.3406,93.6578,-0.0221,-0.1871,0.0635
+S0446,Fashion,Mall Official,High,0.6513,,stock_out,34.011,29.176,0.0793,-0.1932,-0.0394
+S0303,Home & Living,Preferred+,In decline,0.6429,38.0,slow_delivery,22.9734,16.0348,0.0361,-0.4325,0.0368
+S0077,Mom & Baby,Mall Flagship,High,0.6407,,slow_delivery,189.4231,138.8172,-0.0129,-0.2924,-0.0055
+S0400,Fashion,Mall Official,High,0.6365,,slow_delivery,86.3586,60.8614,0.1006,-0.4985,0.048
+S0462,Home & Living,Mall Official,High,0.5911,,slow_delivery,237.4895,169.0093,-0.0585,-0.3507,0.0691
+S0137,Mom & Baby,Preferred+,High,0.5536,,slow_delivery,91.3335,63.7728,-0.0003,-0.3528,-0.006
+S0343,Home & Living,Preferred+,In decline,0.5339,30.0,slow_delivery,40.3471,26.2044,-0.0366,-0.42,0.025
+S0180,Beauty,Mall Flagship,High,0.5064,,price_gap,150.987,122.3392,-0.0908,-0.1785,0.0588
+S0555,Beauty,Mall Official,Watch,0.4884,,price_gap,191.6611,178.8059,-0.0511,-0.099,0.0807
+S0405,Beauty,Mall Official,Watch,0.4847,,slow_delivery,95.8346,80.2766,0.0499,-0.3083,0.0812
+S0305,Home & Living,Preferred+,Watch,0.4845,,slow_delivery,83.2552,67.8139,0.0135,-0.2643,0.0456
+S0430,Fashion,Mall Official,Watch,0.464,,slow_delivery,113.9858,90.4131,0.07,-0.3609,0.0592
+S0513,Beauty,Mall Official,Watch,0.4501,,campaign_dropoff,442.0236,374.808,-0.2363,0.0202,0.0511
+S0504,Fashion,Preferred+,Watch,0.4495,,campaign_dropoff,65.4349,51.0359,-0.2115,-0.0945,0.0575
+S0062,Fashion,Mall Official,Watch,0.4413,,slow_delivery,40.4581,32.6194,0.0223,-0.2722,0.0346
+S0035,Home & Living,Preferred+,In decline,0.4217,40.0,stock_out,26.1713,17.9487,0.0563,-0.3912,-0.0422
+S0202,Fashion,Mall Official,Watch,0.4206,,slow_delivery,70.9968,66.8648,0.0983,-0.2707,0.1124
+S0533,Fashion,Preferred+,Watch,0.4077,,stock_out,35.7479,37.5988,-0.0046,0.0475,0.0075
+S0326,Beauty,Mall Official,Watch,0.3893,,slow_delivery,120.3719,103.2028,0.084,-0.3487,0.1107
+S0075,Beauty,Mall Official,Watch,0.3666,,slow_delivery,101.855,84.4594,0.0875,-0.3535,0.0787
+S0457,Fashion,Preferred+,Watch,0.3563,,slow_delivery,55.5397,47.4954,0.0316,-0.2908,0.1028
+S0040,Beauty,Preferred+,Watch,0.3404,,campaign_dropoff,47.4053,40.7594,-0.1659,-0.0414,0.0563
+S0184,Fashion,Preferred+,Watch,0.3232,,campaign_dropoff,128.2372,112.3586,-0.1602,-0.0394,0.0674
+S0157,Electronics,Mall Flagship,Watch,0.3022,,slow_delivery,216.8187,185.7878,-0.0111,-0.1886,0.0452
+S0259,Fashion,Preferred+,Watch,0.2945,,price_gap,17.4789,14.2747,-0.038,-0.2435,0.0789
+S0230,Home & Living,Mall Official,Watch,0.2901,,price_gap,37.7321,35.7404,0.0206,-0.1695,0.0947
+S0437,Fashion,Mall Flagship,Watch,0.286,,stock_out,79.0808,71.376,-0.0193,-0.1086,0.0254
+S0481,Electronics,Preferred+,Watch,0.2817,,price_gap,124.5733,99.7693,-0.005,-0.2621,0.045
+S0242,Electronics,Mall Official,Watch,0.2803,,campaign_dropoff,112.3073,108.047,-0.1134,-0.013,0.0877
+S0432,Beauty,Preferred+,Watch,0.2786,,unclear,64.1693,54.8119,-0.0885,-0.1221,0.053
+S0117,Home & Living,Mall Official,Watch,0.2723,,price_gap,21.5257,23.3854,-0.0673,0.0762,0.074
+S0301,Fashion,Mall Official,Watch,0.2688,,campaign_dropoff,95.8681,93.911,-0.1203,0.032,0.0677
+S0134,Electronics,Mall Flagship,Watch,0.2583,,unclear,242.6232,225.1624,-0.0765,-0.0852,0.087
+S0374,Mom & Baby,Mall Official,Watch,0.2583,,unclear,64.5878,59.2921,-0.1505,0.0567,0.0082
+S0136,Fashion,Mall Official,Watch,0.2536,,price_gap,122.8517,108.8592,-0.0612,-0.0988,0.0391
+S0262,Home & Living,Preferred+,Watch,0.2517,,price_gap,21.8072,20.9259,-0.0326,-0.0819,0.0733
+S0221,Mom & Baby,Mall Flagship,Watch,0.247,,stock_out,155.8198,152.7579,-0.0496,-0.0076,0.0373
+S0178,Home & Living,Preferred+,Watch,0.2376,,unclear,24.8394,25.4224,-0.0957,0.1107,0.0083
+S0289,Home & Living,Preferred+,Watch,0.2338,,unclear,22.7136,21.8301,-0.0302,-0.0659,0.0564
+S0452,Fashion,Preferred+,Watch,0.2321,,unclear,81.0285,77.439,-0.1182,-0.003,0.0758
+S0460,Electronics,Preferred+,Watch,0.2319,,price_gap,113.5839,109.9299,-0.0099,-0.148,0.1253
+S0316,Home & Living,Mall Flagship,Watch,0.2313,,price_gap,38.4088,34.2438,-0.0826,-0.0597,0.0275
+S0317,Mom & Baby,Preferred+,Watch,0.2296,,unclear,62.2322,54.4074,0.0046,-0.1551,0.0161
+S0476,Fashion,Preferred+,Watch,0.2277,,unclear,67.5142,61.7337,-0.0506,-0.1065,0.0676
+S0321,Mom & Baby,Mall Official,Watch,0.2266,,unclear,89.0831,84.7029,-0.0788,0.0132,0.0151
+S0362,Fashion,Preferred+,Watch,0.2126,,price_gap,57.2997,54.1964,-0.0343,-0.0992,0.0778
+S0142,Fashion,Preferred+,Watch,0.2102,,unclear,57.0833,53.2017,-0.0377,-0.0957,0.063
+S0044,Home & Living,Preferred+,Watch,0.2101,,unclear,54.7739,48.0899,-0.0541,-0.1363,0.0602
+S0439,Fashion,Preferred+,Watch,0.2086,,unclear,64.5147,58.2364,-0.0634,-0.108,0.069
+S0573,Mom & Baby,Mall Flagship,Watch,0.2057,,unclear,63.6921,57.8131,-0.0766,-0.0412,0.021
+S0367,Electronics,Mall Official,Stable,0.1989,,unclear,193.8878,154.7238,-0.0936,-0.1574,0.0253
+S0372,Beauty,Preferred+,Stable,0.1976,,stock_out,72.0193,63.6018,0.0849,-0.2193,0.0102
+S0104,Fashion,Preferred+,Stable,0.1937,,unclear,114.1298,102.6009,-0.0819,-0.0868,0.0622
+S0135,Mom & Baby,Mall Official,Stable,0.1924,,unclear,162.9809,166.0705,-0.0193,0.0094,0.0287
+S0295,Home & Living,Mall Flagship,Stable,0.192,,unclear,83.0135,93.3149,-0.0159,0.0467,0.0862
+S0072,Electronics,Mall Flagship,Stable,0.1895,,unclear,123.4922,127.3054,0.0335,-0.1097,0.1066
+S0523,Electronics,Preferred+,Stable,0.1881,,unclear,91.0361,97.4797,-0.0289,-0.0204,0.1176
+S0241,Electronics,Mall Flagship,Stable,0.1878,,slow_delivery,249.2961,252.2054,0.0132,-0.0726,0.071
+S0548,Fashion,Preferred+,Stable,0.1874,,unclear,32.1433,31.5381,-0.0114,-0.0774,0.0698
+S0248,Fashion,Mall Official,Stable,0.1841,,unclear,168.7125,174.4929,0.0036,-0.0474,0.0774
+S0397,Home & Living,Preferred+,Stable,0.1823,,unclear,47.1727,50.8755,-0.0512,0.0483,0.0784
+S0463,Fashion,Preferred+,Stable,0.1795,,unclear,47.7717,40.5636,0.0044,-0.1784,0.0104
+S0069,Mom & Baby,Mall Official,Stable,0.1791,,unclear,160.5496,149.8422,-0.0035,-0.1285,0.063
+S0279,Home & Living,Mall Official,Stable,0.1773,,price_gap,69.5079,68.5182,-0.0141,-0.0688,0.0686
+S0544,Home & Living,Mall Official,Stable,0.1763,,price_gap,56.6067,54.6373,-0.0192,-0.0383,0.0221
+S0292,Beauty,Preferred+,Stable,0.1758,,unclear,57.0486,62.0155,0.0356,0.0006,0.0472
+S0412,Fashion,Mall Flagship,Stable,0.1741,,unclear,285.6442,279.6202,-0.0985,-0.0069,0.084
+S0569,Electronics,Preferred+,Stable,0.1737,,unclear,171.6624,180.6783,-0.0723,0.0146,0.1089
+S0508,Fashion,Mall Flagship,Stable,0.1724,,stock_out,60.4217,60.9289,0.0472,-0.0625,0.0237
+S0057,Home & Living,Mall Official,Stable,0.1723,,price_gap,51.729,57.4183,0.0389,-0.0085,0.074
+S0140,Mom & Baby,Mall Flagship,Stable,0.1718,,price_gap,81.7343,82.2941,-0.005,-0.0155,0.0274
+S0482,Electronics,Mall Flagship,Stable,0.1703,,unclear,51.13,57.0651,0.0024,0.0435,0.0639
+S0024,Beauty,Mall Official,Stable,0.1684,,unclear,130.0574,122.5688,-0.0184,-0.0398,-0.0011
+S0003,Home & Living,Mall Official,Stable,0.1681,,unclear,96.6859,102.2437,-0.0099,0.007,0.0588
+S0025,Beauty,Preferred+,Stable,0.168,,unclear,85.803,85.5342,-0.0379,-0.038,0.0728
+S0008,Home & Living,Mall Official,Stable,0.1667,,unclear,46.7475,48.1386,-0.1144,0.1094,0.0344
+S0351,Beauty,Preferred+,Stable,0.1666,,unclear,145.4712,130.1842,-0.0413,-0.09,0.0203
+S0584,Electronics,Preferred+,Stable,0.1645,,price_gap,26.048,26.806,0.0188,-0.0511,0.061
+S0120,Home & Living,Preferred+,Stable,0.1641,,unclear,15.3858,15.8356,-0.0849,0.1488,-0.0351
+S0581,Mom & Baby,Mall Official,Stable,0.1624,,unclear,46.1843,40.8722,-0.1163,-0.0517,0.0458
+S0307,Electronics,Mall Flagship,Stable,0.1619,,price_gap,325.34,324.7193,-0.0056,-0.0829,0.0867
+S0386,Fashion,Preferred+,Stable,0.1618,,unclear,113.2246,115.3756,-0.0256,-0.0504,0.0949
+S0600,Fashion,Mall Official,Stable,0.1618,,unclear,51.0087,52.3993,0.0322,-0.0353,0.03
+S0409,Electronics,Mall Flagship,Stable,0.1594,,unclear,158.5953,190.051,-0.0213,0.0492,0.1531
+S0028,Mom & Baby,Mall Flagship,Stable,0.1587,,unclear,205.6598,214.8875,-0.0459,0.0321,0.0577
+S0499,Fashion,Preferred+,Stable,0.1585,,unclear,67.4579,64.5772,0.0064,-0.0756,0.0255
+S0483,Fashion,Preferred+,Stable,0.1573,,unclear,91.6495,96.7947,0.0143,0.0148,0.0256
+S0502,Home & Living,Preferred+,Stable,0.1571,,unclear,10.6429,12.7293,-0.0526,0.2151,0.0164
+S0032,Electronics,Preferred+,Stable,0.1562,,slow_delivery,42.6832,48.3668,0.0425,0.0243,0.0583
+S0094,Fashion,Mall Official,Stable,0.1544,,unclear,135.5349,128.6393,0.0177,-0.122,0.0521
+S0201,Home & Living,Preferred+,Stable,0.1527,,unclear,44.7392,41.9929,0.0009,-0.1549,0.0906
+S0281,Fashion,Preferred+,Stable,0.1509,,unclear,43.3149,49.6586,-0.013,0.0462,0.1035
+S0001,Fashion,Preferred+,Stable,0.1503,,unclear,69.9391,77.304,-0.0649,0.0454,0.1197
+S0496,Beauty,Preferred+,Stable,0.1496,,unclear,42.5708,45.62,0.0286,-0.0503,0.0909
+S0244,Fashion,Mall Official,Stable,0.1474,,unclear,25.8557,25.3528,0.0008,-0.1155,0.095
+S0091,Beauty,Mall Official,Stable,0.1466,,unclear,76.0017,72.1091,-0.0462,-0.0603,0.0539
+S0143,Fashion,Preferred+,Stable,0.1464,,unclear,38.9622,39.6309,-0.0455,-0.0462,0.1087
+S0149,Fashion,Preferred+,Stable,0.1463,,unclear,80.7045,85.507,-0.0227,-0.0229,0.1035
+S0042,Mom & Baby,Preferred+,Stable,0.1457,,unclear,40.7119,37.9375,-0.0248,0.0151,-0.0609
+S0312,Electronics,Preferred+,Stable,0.1451,,unclear,120.677,126.6136,-0.0232,-0.0286,0.0998
+S0016,Fashion,Preferred+,Stable,0.1439,,unclear,30.1244,31.1468,0.0422,-0.0394,0.0306
+S0453,Home & Living,Preferred+,Stable,0.1427,,unclear,12.2416,11.5289,-0.0216,-0.1005,0.0621
+S0443,Beauty,Mall Flagship,Stable,0.1426,,price_gap,131.7754,141.8307,0.0385,-0.0932,0.1282
+S0473,Mom & Baby,Mall Official,Stable,0.1419,,unclear,141.1568,135.9929,-0.0365,-0.0789,0.0782
+S0191,Beauty,Preferred+,Stable,0.1416,,unclear,36.2581,40.09,-0.025,0.1155,0.01
+S0019,Fashion,Preferred+,Stable,0.1409,,unclear,40.6539,42.1076,-0.0391,0.0018,0.0724
+S0449,Fashion,Preferred+,Stable,0.1406,,unclear,80.017,80.349,-0.0379,-0.0394,0.0814
+S0107,Fashion,Preferred+,Stable,0.1403,,unclear,67.5669,67.2096,-0.0373,-0.0529,0.0849
+S0099,Beauty,Preferred+,Stable,0.1401,,unclear,78.79,82.2806,-0.034,0.0115,0.0658
+S0159,Beauty,Mall Flagship,Stable,0.1376,,unclear,69.9728,67.7163,-0.0418,-0.0652,0.0742
+S0427,Fashion,Preferred+,Stable,0.1375,,unclear,32.1047,32.8713,-0.0514,0.0502,0.0248
+S0089,Electronics,Mall Official,Stable,0.1362,,unclear,133.2217,149.0178,-0.0538,0.0562,0.1096
+S0448,Home & Living,Preferred+,Stable,0.1354,,unclear,26.967,29.3739,0.0249,-0.0434,0.1039
+S0382,Electronics,Preferred+,Stable,0.1346,,unclear,124.4655,127.0937,0.0289,-0.065,0.057
+S0586,Home & Living,Preferred+,Stable,0.1343,,unclear,9.4195,11.407,-0.0369,0.1151,0.1133
+S0010,Fashion,Mall Official,Stable,0.1342,,unclear,134.7707,131.2472,0.01,-0.0741,0.0376
+S0147,Beauty,Preferred+,Stable,0.1331,,unclear,84.4964,89.1799,0.0402,-0.0837,0.0974
+S0108,Home & Living,Mall Official,Stable,0.1331,,unclear,23.1618,28.6922,0.0514,0.1363,0.0264
+S0531,Electronics,Mall Official,Stable,0.133,,unclear,133.8122,154.8526,-0.0002,0.003,0.1433
+S0556,Electronics,Mall Official,Stable,0.132,,price_gap,120.4182,128.4189,0.0112,-0.043,0.0962
+S0229,Home & Living,Mall Official,Stable,0.1314,,unclear,54.9503,51.25,0.0135,-0.1025,0.0193
+S0568,Fashion,Preferred+,Stable,0.1305,,unclear,77.5679,78.0918,-0.0019,-0.0732,0.0818
+S0320,Home & Living,Preferred+,Stable,0.1302,,unclear,55.5365,58.5615,-0.0156,-0.0059,0.0745
+S0212,Electronics,Mall Official,Stable,0.13,,unclear,317.5863,343.3482,-0.0117,0.0014,0.0882
+S0493,Mom & Baby,Preferred+,Stable,0.1299,,unclear,44.098,48.4514,0.0152,0.0624,0.0165
+S0146,Mom & Baby,Mall Official,Stable,0.1297,,unclear,77.3796,69.4871,-0.0161,-0.1518,0.0603
+S0020,Mom & Baby,Preferred+,Stable,0.1297,,unclear,48.1803,46.3773,-0.0755,-0.0107,0.0481
+S0282,Electronics,Preferred+,Stable,0.1296,,unclear,58.7772,61.9054,-0.0447,0.0302,0.0663
+S0118,Beauty,Preferred+,Stable,0.1292,,unclear,84.4542,85.8805,-0.0075,-0.0248,0.049
+S0450,Home & Living,Preferred+,Stable,0.1291,,unclear,35.6694,36.1999,-0.0409,0.0153,0.0404
+S0565,Electronics,Mall Flagship,Stable,0.1291,,unclear,92.266,96.729,0.0716,-0.1117,0.0874
+S0160,Beauty,Mall Official,Stable,0.1274,,unclear,67.5146,68.7595,0.0241,-0.0583,0.0525
+S0171,Fashion,Preferred+,Stable,0.127,,unclear,107.134,119.2577,0.0243,0.0377,0.0451
+S0132,Fashion,Mall Official,Stable,0.1267,,unclear,31.4581,30.5424,-0.0095,-0.0738,0.0538
+S0169,Electronics,Preferred+,Stable,0.1262,,unclear,108.2694,116.059,-0.0421,0.033,0.0786
+S0276,Home & Living,Mall Official,Stable,0.1242,,unclear,72.9908,77.4468,-0.0488,0.0563,0.0517
+S0365,Fashion,Mall Flagship,Stable,0.1239,,unclear,84.8139,86.6434,-0.0598,0.0241,0.0571
+S0190,Electronics,Mall Official,Stable,0.1237,,unclear,453.9259,456.9577,-0.0353,-0.067,0.109
+S0002,Mom & Baby,Preferred+,Stable,0.123,,unclear,84.0571,77.7657,-0.0202,-0.0732,0.0156
+S0263,Beauty,Preferred+,Stable,0.1226,,unclear,61.8192,63.004,0.0098,-0.0762,0.0853
+S0023,Fashion,Preferred+,Stable,0.1225,,unclear,107.5909,111.746,0.0142,-0.0393,0.063
+S0333,Home & Living,Preferred+,Stable,0.122,,unclear,53.526,48.0526,0.0031,-0.1196,0.0087
+S0122,Fashion,Preferred+,Stable,0.1205,,unclear,29.2651,27.3424,-0.0128,-0.0707,0.0155
+S0421,Fashion,Preferred+,Stable,0.1205,,unclear,86.4999,80.5982,0.0093,-0.1088,0.0288
+S0105,Mom & Baby,Preferred+,Stable,0.1201,,unclear,27.9084,26.5431,-0.0175,-0.0716,0.0389
+S0138,Fashion,Preferred+,Stable,0.1197,,unclear,70.1244,73.6064,0.0309,-0.0474,0.065
+S0364,Fashion,Mall Official,Stable,0.1194,,unclear,67.1656,64.2401,-0.0228,-0.0685,0.0468
+S0319,Beauty,Mall Official,Stable,0.1192,,unclear,58.7666,59.9219,0.0477,-0.0571,0.0289
+S0131,Mom & Baby,Mall Official,Stable,0.1185,,unclear,224.7569,202.3809,0.0029,-0.0614,-0.0464
+S0488,Fashion,Preferred+,Stable,0.1184,,unclear,16.243,15.6737,-0.0088,-0.0803,0.0534
+S0396,Beauty,Preferred+,Stable,0.1184,,unclear,34.6527,31.9067,-0.0389,-0.0628,0.0191
+S0524,Fashion,Preferred+,Stable,0.1182,,unclear,65.2881,65.9989,0.0287,-0.0759,0.0581
+S0100,Beauty,Mall Official,Stable,0.1182,,unclear,91.1886,103.4872,-0.0246,0.1011,0.05
+S0128,Electronics,Preferred+,Stable,0.1175,,unclear,88.2539,114.1019,0.012,0.1194,0.1255
+S0192,Fashion,Mall Flagship,Stable,0.1155,,unclear,176.4281,206.5264,-0.0163,0.0613,0.1125
+S0283,Beauty,Mall Flagship,Stable,0.1155,,unclear,65.8602,62.385,0.0281,-0.1272,0.0449
+S0125,Home & Living,Mall Official,Stable,0.1153,,unclear,13.7063,15.413,-0.0015,0.0326,0.0863
+S0388,Home & Living,Mall Official,Stable,0.115,,unclear,43.759,51.6218,0.0003,0.0662,0.0987
+S0272,Beauty,Mall Flagship,Stable,0.1143,,unclear,103.8305,112.6697,0.049,-0.0606,0.0934
+S0445,Beauty,Preferred+,Stable,0.1138,,unclear,111.2756,119.3666,0.0645,-0.0909,0.0965
+S0050,Mom & Baby,Preferred+,Stable,0.1127,,unclear,46.2562,50.7333,0.0039,0.0629,0.0256
+S0589,Fashion,Mall Official,Stable,0.1124,,unclear,37.6676,41.4639,0.0077,0.0216,0.0667
+S0193,Beauty,Preferred+,Stable,0.1122,,price_gap,70.9596,80.6933,0.0159,0.0255,0.0871
+S0037,Electronics,Mall Official,Stable,0.1122,,unclear,333.2404,397.92,0.024,0.0777,0.0757
+S0139,Fashion,Mall Official,Stable,0.1114,,unclear,230.6702,239.8661,0.0113,-0.0432,0.071
+S0415,Electronics,Mall Flagship,Stable,0.1113,,unclear,252.7188,252.1529,-0.0082,-0.0291,0.035
+S0090,Beauty,Preferred+,Stable,0.1109,,unclear,25.8096,26.5409,0.0113,-0.083,0.0996
+S0168,Fashion,Mall Official,Stable,0.1108,,unclear,134.6206,141.9847,-0.0437,0.0483,0.0487
+S0064,Beauty,Mall Flagship,Stable,0.1106,,unclear,228.1398,240.4288,0.0474,-0.0712,0.0762
+S0575,Fashion,Preferred+,Stable,0.1106,,unclear,12.3105,12.5198,0.0582,-0.1017,0.0604
+S0306,Fashion,Preferred+,Stable,0.1105,,unclear,39.3556,43.9777,0.0255,0.0377,0.0479
+S0433,Fashion,Preferred+,Stable,0.1097,,unclear,49.4013,54.1727,0.0003,-0.0034,0.0953
+S0036,Beauty,Preferred+,Stable,0.1097,,unclear,87.779,90.7195,0.015,0.0068,0.0112
+S0004,Beauty,Mall Flagship,Stable,0.1095,,unclear,328.376,360.7098,-0.0497,0.0549,0.0887
+S0583,Beauty,Mall Official,Stable,0.1091,,unclear,87.9246,106.7662,0.0626,0.0132,0.1184
+S0275,Electronics,Mall Official,Stable,0.1089,,unclear,223.4676,227.308,-0.0401,-0.0075,0.0647
+S0390,Home & Living,Mall Official,Stable,0.1088,,unclear,173.7602,174.9982,0.0067,-0.073,0.0734
+S0454,Fashion,Mall Official,Stable,0.1086,,unclear,117.212,125.3076,0.0165,-0.0786,0.1288
+S0012,Electronics,Preferred+,Stable,0.1081,,unclear,137.1874,128.3523,0.0226,-0.2464,0.1572
+S0332,Fashion,Mall Official,Stable,0.1074,,unclear,116.7216,116.3349,-0.0103,-0.0337,0.0407
+S0076,Home & Living,Preferred+,Stable,0.1065,,unclear,45.6693,48.8996,-0.0256,0.0515,0.0424
+S0273,Fashion,Mall Flagship,Stable,0.1061,,unclear,147.2885,148.9005,-0.0352,-0.0087,0.0548
+S0471,Beauty,Preferred+,Stable,0.1061,,unclear,28.3985,31.6519,0.0227,0.0177,0.0681
+S0039,Home & Living,Mall Official,Stable,0.1054,,unclear,25.2361,26.4836,-0.0207,0.0142,0.0547
+S0594,Fashion,Mall Official,Stable,0.105,,unclear,69.3076,72.7648,0.0051,0.0054,0.0382
+S0376,Mom & Baby,Preferred+,Stable,0.105,,unclear,35.5194,33.9207,-0.0383,-0.0344,0.0266
+S0152,Home & Living,Preferred+,Stable,0.1048,,unclear,73.4564,88.3854,0.0211,0.0716,0.0922
+S0051,Electronics,Preferred+,Stable,0.1046,,stock_out,134.357,166.815,0.0675,0.0722,0.0767
+S0256,Fashion,Mall Official,Stable,0.1044,,unclear,35.1625,39.2785,-0.0295,0.067,0.0732
+S0579,Home & Living,Mall Official,Stable,0.1043,,unclear,35.8153,33.4877,-0.0341,-0.0646,0.0315
+S0517,Beauty,Mall Flagship,Stable,0.1043,,unclear,202.1356,225.9435,-0.0129,0.0542,0.07
+S0411,Home & Living,Preferred+,Stable,0.1041,,unclear,68.3746,68.4418,0.0087,-0.0372,0.0295
+S0557,Mom & Baby,Preferred+,Stable,0.1039,,unclear,40.6678,42.5197,-0.0427,0.0706,0.0166
+S0402,Mom & Baby,Preferred+,Stable,0.1034,,unclear,16.0425,17.1167,-0.0213,0.0691,0.017
+S0342,Electronics,Mall Official,Stable,0.1027,,unclear,81.7935,80.7737,-0.0355,0.0115,0.0114
+S0461,Fashion,Preferred+,Stable,0.1024,,unclear,19.3473,19.2488,0.0017,-0.0205,0.0136
+S0258,Home & Living,Preferred+,Stable,0.1018,,unclear,44.104,44.5776,0.0046,-0.0882,0.0943
+S0525,Fashion,Preferred+,Stable,0.1003,,unclear,26.9551,27.804,0.0367,-0.0969,0.0912
+S0377,Beauty,Mall Official,Stable,0.1002,,unclear,147.8736,164.5722,0.0624,0.0078,0.0368
+S0009,Home & Living,Preferred+,Stable,0.0997,,unclear,53.202,61.5533,-0.0085,0.0666,0.0877
+S0509,Beauty,Preferred+,Stable,0.0994,,unclear,39.9885,41.6765,0.0138,0.0012,0.0263
+S0209,Mom & Baby,Mall Official,Stable,0.0992,,unclear,59.0095,61.9154,0.0058,0.0346,0.0076
+S0379,Fashion,Mall Official,Stable,0.0988,,unclear,40.8939,41.0576,0.0137,-0.0781,0.0683
+S0017,Mom & Baby,Mall Official,Stable,0.0986,,unclear,78.5022,81.4642,-0.055,0.005,0.0871
+S0071,Fashion,Preferred+,Stable,0.0986,,unclear,40.1222,41.591,0.0112,-0.0409,0.0657
+S0052,Fashion,Mall Official,Stable,0.0983,,unclear,113.895,113.4071,0.032,-0.0694,0.0331
+S0456,Electronics,Mall Official,Stable,0.0983,,unclear,56.9306,66.3006,-0.0039,0.0537,0.1027
+S0552,Fashion,Preferred+,Stable,0.0981,,unclear,10.9453,12.0395,0.019,-0.0421,0.1184
+S0144,Mom & Baby,Mall Flagship,Stable,0.0971,,unclear,83.8788,80.2002,0.0217,-0.0869,0.0203
+S0267,Mom & Baby,Mall Flagship,Stable,0.0962,,unclear,45.8707,47.8555,-0.0797,0.0865,0.0355
+S0246,Electronics,Preferred+,Stable,0.0959,,unclear,74.4772,81.2625,-0.0387,0.0113,0.1146
+S0371,Beauty,Mall Official,Stable,0.0957,,unclear,46.2608,54.5177,-0.0033,0.0921,0.0754
+S0247,Beauty,Preferred+,Stable,0.095,,unclear,23.3508,26.6557,-0.0438,0.0883,0.0878
+S0189,Electronics,Mall Flagship,Stable,0.0944,,unclear,182.2882,211.7615,0.093,-0.0327,0.0895
+S0175,Beauty,Mall Official,Stable,0.0935,,unclear,135.3422,154.2051,0.006,0.0392,0.0853
+S0580,Beauty,Mall Flagship,Stable,0.0928,,unclear,171.8986,197.0351,0.0353,0.0011,0.1001
+S0063,Fashion,Mall Official,Stable,0.0926,,unclear,177.8278,187.5794,0.006,0.0021,0.0453
+S0187,Beauty,Preferred+,Stable,0.0925,,unclear,49.6016,52.4877,0.0629,-0.0515,0.0452
+S0378,Fashion,Preferred+,Stable,0.0918,,unclear,65.1264,69.4657,-0.0084,0.0164,0.0565
+S0592,Fashion,Preferred+,Stable,0.0917,,unclear,57.3983,66.7381,0.0603,0.0168,0.0737
+S0284,Fashion,Mall Official,Stable,0.0916,,unclear,61.0677,64.9335,-0.0494,0.0089,0.1019
+S0166,Fashion,Preferred+,Stable,0.0913,,unclear,27.3778,32.8523,0.0588,0.0629,0.0606
+S0498,Electronics,Mall Official,Stable,0.091,,unclear,202.7536,197.0077,0.001,-0.0746,0.0449
+S0092,Mom & Baby,Mall Flagship,Stable,0.0909,,unclear,46.5535,44.5684,0.0297,-0.0848,0.0115
+S0393,Home & Living,Preferred+,Stable,0.0907,,unclear,20.9705,20.4166,-0.0326,-0.0033,0.0092
+S0547,Electronics,Preferred+,Stable,0.0902,,unclear,124.5516,132.4452,0.0219,0.0018,0.0377
+S0339,Fashion,Mall Flagship,Stable,0.0901,,unclear,119.8368,122.3176,0.0092,-0.0768,0.0881
+S0155,Fashion,Mall Flagship,Stable,0.0901,,unclear,118.1658,130.535,0.0095,0.0081,0.082
+S0015,Fashion,Mall Flagship,Stable,0.0896,,unclear,219.1256,233.1652,0.0295,-0.0909,0.1235
+S0311,Fashion,Preferred+,Stable,0.089,,unclear,50.8094,60.2876,0.0339,0.0825,0.0547
+S0115,Beauty,Mall Official,Stable,0.0889,,unclear,43.7729,46.2647,-0.0305,-0.0121,0.0979
+S0162,Mom & Baby,Preferred+,Stable,0.0889,,unclear,41.8786,44.8677,-0.0317,0.0247,0.076
+S0287,Electronics,Mall Flagship,Stable,0.0887,,unclear,58.5908,82.5645,0.0577,0.1814,0.1039
+S0096,Home & Living,Preferred+,Stable,0.0882,,unclear,99.6463,112.2501,0.0446,0.0302,0.0444
+S0590,Fashion,Preferred+,Stable,0.0881,,unclear,60.7894,64.2596,0.0183,-0.0317,0.069
+S0347,Mom & Baby,Mall Official,Stable,0.088,,unclear,75.4125,76.8383,0.064,-0.0563,0.011
+S0234,Mom & Baby,Preferred+,Stable,0.088,,unclear,22.8858,25.2327,-0.0102,0.0572,0.0506
+S0021,Beauty,Mall Official,Stable,0.088,,unclear,119.4732,135.7748,0.0184,0.0011,0.1084
+S0595,Electronics,Mall Official,Stable,0.0879,,unclear,247.0352,259.7933,0.0028,-0.0355,0.083
+S0291,Beauty,Mall Official,Stable,0.0879,,unclear,106.9802,111.2565,0.0161,-0.0188,0.0419
+S0048,Fashion,Mall Official,Stable,0.0876,,unclear,61.6395,63.1438,-0.0272,-0.0046,0.0559
+S0465,Home & Living,Mall Official,In decline,0.0876,19.0,unclear,58.2692,60.7366,0.0072,-0.0248,0.0591
+S0266,Beauty,Mall Flagship,Stable,0.0872,,unclear,314.2754,310.9244,-0.0237,-0.0439,0.0569
+S0116,Home & Living,Mall Official,Stable,0.0863,,unclear,32.1523,28.837,-0.0592,-0.0605,0.011
+S0217,Mom & Baby,Mall Official,Stable,0.0862,,unclear,42.8254,40.9311,-0.0318,-0.0221,0.0086
+S0109,Electronics,Mall Official,Stable,0.086,,unclear,30.4905,31.7629,0.0909,-0.0991,0.0491
+S0176,Electronics,Mall Flagship,Stable,0.0859,,unclear,261.6292,279.5292,0.0158,-0.0477,0.0981
+S0277,Beauty,Preferred+,Stable,0.0853,,unclear,50.0452,52.4427,0.0216,-0.0786,0.1039
+S0172,Fashion,Preferred+,Stable,0.0852,,unclear,33.7516,34.3204,0.0242,-0.0677,0.0602
+S0213,Beauty,Preferred+,Stable,0.0846,,unclear,15.967,19.4352,0.0659,0.0601,0.0705
+S0355,Beauty,Preferred+,Stable,0.0845,,unclear,62.488,62.8411,0.07,-0.0888,0.0244
+S0206,Beauty,Preferred+,Stable,0.0844,,unclear,56.8553,57.4613,-0.0342,-0.0115,0.0562
+S0029,Fashion,Preferred+,Stable,0.0844,,unclear,26.0423,28.386,0.0683,-0.059,0.0768
+S0368,Home & Living,Preferred+,Stable,0.0844,,unclear,9.9581,12.0179,-0.0269,0.1791,0.0359
+S0467,Home & Living,Preferred+,Stable,0.0841,,unclear,26.5305,27.3025,0.0396,-0.0624,0.0515
+S0582,Mom & Baby,Mall Official,Stable,0.0839,,unclear,30.3094,31.5609,-0.0747,0.1136,0.0016
+S0535,Home & Living,Preferred+,Stable,0.0839,,unclear,58.9977,66.5242,-0.0158,0.0558,0.08
+S0418,Electronics,Mall Official,Stable,0.0836,,unclear,80.841,88.9612,-0.0132,0.0286,0.0803
+S0290,Mom & Baby,Mall Flagship,Stable,0.0832,,unclear,87.8423,87.3074,-0.0442,0.0262,0.0119
+S0007,Beauty,Mall Official,Stable,0.0829,,unclear,33.5389,36.4872,-0.024,0.0118,0.0964
+S0231,Electronics,Preferred+,Stable,0.0826,,unclear,82.861,102.5818,0.0059,0.0915,0.1161
+S0370,Beauty,Preferred+,Stable,0.0819,,unclear,35.8396,42.9645,0.0848,0.0204,0.0761
+S0506,Fashion,Preferred+,Stable,0.0819,,unclear,56.9319,58.3865,0.016,-0.0436,0.0528
+S0315,Electronics,Mall Official,Stable,0.0813,,unclear,153.5789,165.5702,-0.0282,0.0444,0.059
+S0490,Mom & Baby,Mall Official,Stable,0.0812,,unclear,47.2388,53.7903,-0.0151,0.1174,0.0276
+S0431,Home & Living,Preferred+,Stable,0.0811,,unclear,40.97,38.1706,-0.0154,-0.0954,0.04
+S0528,Mom & Baby,Mall Flagship,Stable,0.0808,,unclear,249.4343,229.9572,-0.0574,-0.0803,0.0564
+S0078,Mom & Baby,Preferred+,Stable,0.0807,,unclear,37.1583,42.6227,-0.047,0.14,0.0442
+S0188,Beauty,Mall Flagship,Stable,0.0806,,unclear,173.5181,196.231,0.0314,0.0433,0.0483
+S0294,Fashion,Mall Official,Stable,0.0801,,unclear,91.7714,101.0991,0.0143,-0.0157,0.0982
+S0033,Beauty,Mall Flagship,Stable,0.0798,,unclear,77.2971,95.229,0.0519,0.0864,0.0703
+S0129,Beauty,Mall Flagship,Stable,0.0796,,unclear,246.6066,274.7515,0.0111,0.0302,0.0668
+S0300,Electronics,Mall Flagship,Stable,0.0796,,unclear,126.2033,131.2662,-0.0271,-0.0427,0.1092
+S0232,Home & Living,Mall Official,Stable,0.0795,,unclear,91.3588,95.5014,0.0386,-0.0619,0.0677
+S0348,Mom & Baby,Preferred+,Stable,0.0786,,unclear,40.0976,39.0043,-0.0562,0.0345,-0.006
+S0357,Mom & Baby,Mall Official,Stable,0.078,,unclear,93.0034,103.4013,-0.0095,0.0164,0.099
+S0596,Fashion,Preferred+,Stable,0.0778,,unclear,34.3831,39.5302,-0.0064,0.0823,0.0637
+S0288,Fashion,Mall Flagship,Stable,0.0774,,unclear,83.4478,89.1021,0.0279,0.0361,0.0016
+S0183,Mom & Baby,Mall Flagship,Stable,0.0771,,unclear,66.4938,73.2457,-0.0722,0.0878,0.0811
+S0387,Mom & Baby,Mall Official,Stable,0.0763,,unclear,140.9942,141.5366,-0.0285,0.0345,-0.0022
+S0336,Beauty,Mall Flagship,Stable,0.0762,,unclear,158.7275,165.9186,0.0247,-0.0469,0.0664
+S0369,Mom & Baby,Mall Official,Stable,0.0761,,unclear,36.6932,37.2063,0.006,-0.0037,0.0116
+S0086,Fashion,Mall Official,Stable,0.0757,,unclear,34.8526,39.3663,0.0417,0.0199,0.0601
+S0324,Home & Living,Mall Flagship,Stable,0.0753,,unclear,109.3047,109.408,-0.0377,-0.0208,0.0594
+S0186,Beauty,Mall Flagship,Stable,0.0753,,unclear,234.0396,237.091,0.0267,-0.0547,0.041
+S0537,Beauty,Mall Official,Stable,0.0751,,unclear,111.7796,133.3859,0.0176,0.0644,0.0946
+S0264,Beauty,Mall Official,Stable,0.0749,,unclear,94.4081,99.1115,0.0059,-0.0077,0.0504
+S0285,Home & Living,Mall Flagship,Stable,0.0746,,unclear,155.6246,167.5007,-0.0085,0.034,0.048
+S0302,Beauty,Preferred+,Stable,0.0737,,unclear,13.9014,18.6888,0.0007,0.1619,0.1333
+S0194,Fashion,Preferred+,Stable,0.0737,,unclear,41.6351,54.9644,0.1217,0.095,0.061
+S0366,Fashion,Preferred+,Stable,0.0735,,unclear,57.7197,67.6329,0.0419,0.0079,0.1087
+S0059,Mom & Baby,Mall Official,Stable,0.0732,,unclear,138.5645,139.1348,0.0252,-0.0286,0.0075
+S0521,Electronics,Preferred+,Stable,0.0729,,unclear,71.4077,73.9023,-0.0252,0.0008,0.0587
+S0177,Home & Living,Mall Official,Stable,0.0727,,unclear,68.0708,72.7131,0.0536,-0.059,0.0714
+S0218,Home & Living,Mall Official,Stable,0.0726,,unclear,37.3983,40.5835,-0.0374,0.1019,0.0172
+S0468,Home & Living,Mall Official,Stable,0.0722,,unclear,78.3361,84.0378,0.0611,-0.0465,0.0556
+S0413,Mom & Baby,Mall Flagship,Stable,0.072,,unclear,72.9614,76.0225,0.0085,0.0408,-0.0083
+S0251,Electronics,Preferred+,Stable,0.0718,,unclear,185.7006,208.5248,0.0461,-0.0294,0.0992
+S0095,Electronics,Mall Flagship,Stable,0.0717,,unclear,114.1464,122.3604,-0.0218,0.0207,0.0706
+S0477,Fashion,Mall Official,Stable,0.0715,,unclear,115.1415,119.5804,0.0127,-0.0288,0.0539
+S0151,Electronics,Mall Official,Stable,0.0715,,unclear,125.2571,122.1437,0.0402,-0.1568,0.0915
+S0385,Beauty,Preferred+,Stable,0.0714,,unclear,88.2952,102.6175,0.0477,0.0445,0.0582
+S0410,Home & Living,Preferred+,Stable,0.071,,unclear,11.3561,11.4049,0.0274,-0.0178,-0.0053
+S0354,Fashion,Mall Flagship,Stable,0.0708,,unclear,202.4306,233.839,-0.0,0.0175,0.1267
+S0182,Home & Living,Mall Official,Stable,0.0704,,unclear,69.9236,70.7366,0.023,-0.0404,0.029
+S0167,Fashion,Mall Official,Stable,0.0702,,unclear,78.2592,82.7111,0.0286,-0.0489,0.0757
+S0395,Electronics,Preferred+,Stable,0.07,,unclear,113.8729,114.0459,0.041,-0.0832,0.0437
+S0560,Beauty,Mall Official,Stable,0.07,,unclear,156.6051,183.3708,0.028,0.0401,0.0897
+S0074,Fashion,Preferred+,Stable,0.0696,,unclear,119.3222,133.3005,0.092,-0.0659,0.0847
+S0518,Home & Living,Preferred+,Stable,0.0695,,unclear,41.0081,43.6054,0.0783,-0.0002,-0.0166
+S0233,Mom & Baby,Mall Official,Stable,0.0694,,unclear,56.1766,62.8055,-0.0285,0.0608,0.0793
+S0323,Home & Living,Preferred+,Stable,0.0692,,unclear,53.5987,58.341,0.085,-0.0488,0.0486
+S0536,Beauty,Mall Flagship,Stable,0.0691,,unclear,152.5762,167.1052,-0.0453,0.041,0.0953
+S0480,Beauty,Preferred+,Stable,0.069,,unclear,111.4823,122.0855,0.0601,-0.0533,0.0841
+S0088,Electronics,Mall Official,Stable,0.0683,,unclear,246.4605,275.5418,-0.0635,0.0939,0.0811
+S0434,Fashion,Mall Flagship,Stable,0.0682,,unclear,58.7503,68.4314,0.0881,-0.013,0.0774
+S0014,Fashion,Mall Official,Stable,0.0681,,unclear,155.561,163.0384,0.0403,-0.0493,0.0559
+S0227,Fashion,Mall Official,Stable,0.0678,,unclear,40.6598,48.723,0.0226,0.0454,0.1129
+S0083,Fashion,Mall Official,Stable,0.0673,,unclear,43.6686,48.4529,0.0718,-0.0693,0.1015
+S0022,Beauty,Mall Official,Stable,0.0671,,unclear,51.7276,56.33,0.0607,-0.0172,0.0418
+S0254,Electronics,Mall Official,Stable,0.0668,,unclear,142.1086,159.8845,0.0573,0.0332,0.0274
+S0597,Beauty,Mall Official,Stable,0.0667,,unclear,38.7816,44.9918,0.0391,-0.0001,0.1096
+S0472,Electronics,Preferred+,Stable,0.0666,,unclear,34.9274,44.4104,-0.0407,0.2263,0.0546
+S0102,Fashion,Preferred+,Stable,0.0666,,unclear,37.5821,42.3015,0.053,-0.0296,0.0949
+S0359,Beauty,Preferred+,Stable,0.0664,,unclear,48.7667,51.2883,-0.0394,-0.001,0.0908
+S0163,Home & Living,Mall Official,Stable,0.0663,,unclear,42.3745,48.0664,0.0332,0.0319,0.0609
+S0066,Beauty,Mall Official,Stable,0.0659,,unclear,103.5572,120.7155,0.1136,-0.0107,0.0504
+S0153,Fashion,Preferred+,Stable,0.0659,,unclear,35.7382,45.0667,0.0162,0.1091,0.1066
+S0269,Electronics,Mall Flagship,Stable,0.0657,,unclear,168.1816,170.5291,0.0407,-0.147,0.1202
+S0030,Fashion,Mall Flagship,Stable,0.0656,,unclear,136.7287,189.4728,0.0754,0.1525,0.0983
+S0341,Electronics,Preferred+,Stable,0.0649,,unclear,283.0228,324.1083,0.0218,0.0207,0.0931
+S0406,Mom & Baby,Preferred+,Stable,0.0647,,unclear,41.3557,38.7613,0.0333,-0.0638,-0.0343
+S0474,Fashion,Mall Official,Stable,0.0643,,unclear,151.0736,164.1567,0.1187,-0.0819,0.0463
+S0520,Fashion,Mall Official,Stable,0.064,,unclear,33.0489,35.5405,0.0116,-0.049,0.11
+S0340,Beauty,Preferred+,Stable,0.0634,,unclear,84.3569,95.8443,0.0042,0.0661,0.0574
+S0522,Fashion,Mall Flagship,Stable,0.063,,unclear,66.0179,65.9209,0.0516,-0.1366,0.0835
+S0082,Mom & Baby,Preferred+,Stable,0.0622,,unclear,40.335,37.106,-0.005,-0.0464,-0.0321
+S0313,Fashion,Preferred+,Stable,0.0621,,unclear,47.7107,52.6295,-0.0146,0.0795,0.0332
+S0084,Beauty,Preferred+,Stable,0.0616,,unclear,74.866,79.2319,-0.0038,-0.003,0.0634
+S0383,Fashion,Preferred+,Stable,0.0615,,unclear,94.2143,97.3602,-0.0169,-0.0151,0.0648
+S0469,Fashion,Preferred+,Stable,0.0613,,unclear,56.8233,62.7311,0.0585,-0.0799,0.1204
+S0041,Electronics,Mall Official,Stable,0.0613,,unclear,84.0215,91.8332,0.0537,-0.0855,0.1206
+S0098,Electronics,Preferred+,Stable,0.061,,unclear,74.2342,92.1888,0.0378,0.0396,0.1393
+S0527,Beauty,Preferred+,Stable,0.0609,,unclear,23.9491,27.2059,0.0418,0.0488,0.0368
+S0360,Fashion,Mall Flagship,Stable,0.0607,,unclear,134.2594,146.8872,0.0537,-0.0379,0.0741
+S0203,Fashion,Preferred+,Stable,0.0604,,unclear,56.0471,59.6281,0.0371,-0.0986,0.1235
+S0542,Fashion,Preferred+,Stable,0.0602,,unclear,68.1992,74.7735,-0.0112,0.0332,0.0701
+S0485,Electronics,Mall Flagship,Stable,0.0602,,unclear,417.4139,479.3325,0.0515,0.0141,0.0727
+S0103,Fashion,Preferred+,Stable,0.0592,,unclear,47.7194,51.1245,-0.0225,0.035,0.0565
+S0458,Electronics,Mall Flagship,Stable,0.0592,,unclear,130.8367,139.6735,0.0928,-0.0873,0.0599
+S0588,Mom & Baby,Mall Official,Stable,0.0591,,unclear,57.3699,65.6133,0.0777,0.0508,0.0058
+S0298,Home & Living,Preferred+,Stable,0.0589,,unclear,51.4208,56.0917,-0.0157,0.0655,0.0371
+S0280,Home & Living,Preferred+,Stable,0.0588,,unclear,27.3138,28.9456,0.0354,0.0039,0.0187
+S0514,Home & Living,Preferred+,Stable,0.0587,,unclear,47.186,55.4259,0.0531,0.0158,0.092
+S0200,Fashion,Preferred+,Stable,0.0587,,unclear,24.4808,26.7694,-0.0523,0.0213,0.1204
+S0464,Electronics,Preferred+,Stable,0.0587,,unclear,120.6357,119.4779,0.0249,-0.0483,0.0138
+S0170,Mom & Baby,Mall Official,Stable,0.0584,,unclear,90.1814,108.7878,0.0109,0.1107,0.066
+S0165,Fashion,Mall Official,Stable,0.0581,,unclear,78.1071,84.4025,-0.034,0.0775,0.034
+S0447,Home & Living,Mall Flagship,Stable,0.0578,,unclear,92.8306,106.125,0.0685,0.0302,0.0351
+S0384,Beauty,Mall Flagship,Stable,0.0578,,unclear,102.1104,111.6031,0.0543,-0.0142,0.0487
+S0304,Home & Living,Preferred+,Stable,0.0575,,unclear,34.0022,41.9787,0.0175,0.0933,0.1
+S0073,Mom & Baby,Mall Flagship,Stable,0.0572,,unclear,79.2873,73.0914,0.0227,-0.0764,-0.0276
+S0207,Home & Living,Preferred+,Stable,0.0571,,unclear,26.0006,23.133,0.0644,-0.22,0.0387
+S0375,Beauty,Mall Official,Stable,0.0568,,unclear,103.3135,119.628,0.0362,0.05,0.0604
+S0539,Home & Living,Preferred+,Stable,0.0567,,unclear,35.6971,40.0769,0.0514,-0.0165,0.0809
+S0308,Electronics,Preferred+,Stable,0.0567,,unclear,64.2035,67.1736,0.0606,-0.1048,0.0894
+S0181,Mom & Baby,Preferred+,Stable,0.0567,,unclear,161.9099,173.5322,0.0349,-0.0064,0.0409
+S0451,Fashion,Mall Flagship,Stable,0.0566,,unclear,65.428,81.7884,-0.0082,0.0998,0.1316
+S0530,Electronics,Mall Official,Stable,0.0563,,unclear,204.8694,257.4318,0.0633,0.1127,0.0524
+S0327,Beauty,Preferred+,Stable,0.0562,,unclear,67.3177,72.4873,0.0143,-0.052,0.1117
+S0505,Home & Living,Mall Official,Stable,0.0561,,unclear,23.1158,26.6093,-0.0111,0.0473,0.1046
+S0328,Mom & Baby,Preferred+,Stable,0.056,,unclear,40.0443,46.069,0.0715,-0.0017,0.0704
+S0185,Mom & Baby,Preferred+,Stable,0.0558,,unclear,24.6751,28.773,0.0209,0.1031,0.0296
+S0127,Beauty,Preferred+,Stable,0.0558,,unclear,54.2145,66.154,0.0517,0.0512,0.0962
+S0358,Fashion,Preferred+,Stable,0.0557,,unclear,67.8042,87.3637,-0.0417,0.1268,0.1683
+S0214,Fashion,Mall Official,Stable,0.0555,,unclear,40.4074,45.2684,0.0228,0.0327,0.0581
+S0571,Home & Living,Mall Flagship,Stable,0.055,,unclear,113.9014,121.2416,0.0403,-0.012,0.0342
+S0479,Fashion,Mall Official,Stable,0.0549,,unclear,67.3135,72.3151,0.0174,-0.019,0.0733
+S0240,Mom & Baby,Preferred+,Stable,0.0548,,unclear,8.2561,9.2259,0.0063,0.0514,0.0534
+S0425,Beauty,Preferred+,Stable,0.0542,,unclear,40.9636,43.4787,-0.0388,0.0481,0.0503
+S0297,Mom & Baby,Preferred+,Stable,0.0541,,unclear,29.5234,29.8707,0.0725,-0.0521,-0.0087
+S0065,Fashion,Mall Official,Stable,0.054,,unclear,68.3952,80.4989,0.0456,0.03,0.0874
+S0487,Electronics,Mall Flagship,Stable,0.0532,,unclear,119.9971,140.6035,0.0293,0.0616,0.0675
+S0079,Fashion,Preferred+,Stable,0.0529,,unclear,46.9452,54.8509,0.0373,0.0328,0.0856
+S0101,Mom & Baby,Preferred+,Stable,0.0528,,unclear,45.7576,44.1101,0.062,-0.0694,-0.0293
+S0274,Mom & Baby,Preferred+,Stable,0.0526,,unclear,46.5092,51.485,-0.0033,0.0852,0.0197
+S0426,Mom & Baby,Mall Official,Stable,0.0521,,unclear,65.2247,79.8384,0.0256,0.1503,0.0262
+S0156,Mom & Baby,Mall Official,Stable,0.052,,unclear,66.8164,80.3099,0.0635,0.0551,0.0654
+S0541,Mom & Baby,Preferred+,Stable,0.0518,,unclear,30.6499,32.9696,0.0479,0.0119,0.0131
+S0257,Beauty,Preferred+,Stable,0.0517,,unclear,50.6377,62.831,0.0936,0.0463,0.0758
+S0587,Mom & Baby,Mall Official,Stable,0.0516,,unclear,83.2891,82.4876,-0.0077,0.0111,-0.0131
+S0161,Beauty,Mall Official,Stable,0.0515,,unclear,82.7848,98.8307,0.0628,-0.011,0.1253
+S0361,Electronics,Mall Official,Stable,0.0513,,unclear,126.7343,152.8681,0.066,0.0328,0.0887
+S0459,Home & Living,Preferred+,Stable,0.0513,,unclear,26.5645,32.7028,0.0143,0.1386,0.055
+S0114,Mom & Baby,Preferred+,Stable,0.0512,,unclear,27.3487,31.3063,-0.0006,0.1217,0.0141
+S0270,Home & Living,Mall Official,Stable,0.0509,,unclear,85.1891,84.7202,-0.0025,0.0015,-0.0046
+S0198,Electronics,Preferred+,Stable,0.0506,,unclear,40.3856,34.8666,0.0304,-0.2192,0.0419
+S0345,Beauty,Mall Flagship,Stable,0.0506,,unclear,335.8718,361.629,0.0652,-0.0216,0.0302
+S0080,Beauty,Preferred+,Stable,0.0505,,unclear,27.5746,32.316,0.0937,-0.0176,0.0826
+S0049,Fashion,Mall Flagship,Stable,0.0504,,unclear,97.7404,114.9115,0.0794,0.0403,0.0422
+S0428,Electronics,Mall Official,Stable,0.0504,,unclear,71.6569,82.1074,0.0294,0.0312,0.0755
+S0228,Fashion,Mall Official,Stable,0.0502,,unclear,37.0476,48.409,0.0707,0.134,0.0627
+S0486,Fashion,Mall Official,Stable,0.0501,,unclear,41.4794,47.0899,0.0371,0.0107,0.0791
+S0598,Home & Living,Preferred+,Stable,0.0501,,unclear,34.9002,41.4087,0.012,0.1022,0.0568
+S0420,Beauty,Mall Official,Stable,0.0496,,unclear,63.9064,72.1103,0.0089,0.0461,0.0657
+S0373,Mom & Baby,Preferred+,Stable,0.0494,,unclear,18.2727,20.094,0.0785,-0.0034,0.0199
+S0424,Home & Living,Mall Official,Stable,0.0492,,unclear,60.724,67.9383,0.0148,0.0523,0.0451
+S0208,Mom & Baby,Mall Official,Stable,0.0491,,unclear,18.8062,21.7349,-0.0086,0.141,0.0124
+S0337,Home & Living,Preferred+,Stable,0.049,,unclear,38.0145,43.7688,0.1159,0.0329,-0.0078
+S0223,Fashion,Preferred+,Stable,0.0485,,unclear,29.851,34.7221,-0.0193,0.1096,0.0608
+S0599,Home & Living,Mall Flagship,Stable,0.0475,,unclear,109.2391,114.9156,0.0054,0.004,0.0413
+S0478,Fashion,Preferred+,Stable,0.0469,,unclear,24.8221,28.1612,0.0407,0.0444,0.0411
+S0572,Beauty,Preferred+,Stable,0.0464,,unclear,81.8243,97.5762,0.0521,0.0266,0.0974
+S0489,Mom & Baby,Mall Official,Stable,0.0461,,unclear,17.5748,17.492,0.0253,-0.0555,0.0255
+S0352,Beauty,Mall Official,Stable,0.0457,,unclear,54.3688,59.4942,0.0643,-0.0334,0.0592
+S0286,Beauty,Mall Official,Stable,0.0456,,unclear,179.4007,202.3928,0.0696,0.0021,0.0489
+S0515,Home & Living,Preferred+,Stable,0.0448,,unclear,34.5841,38.6182,0.0185,0.0607,0.0311
+S0408,Home & Living,Mall Flagship,Stable,0.0446,,unclear,163.2162,176.5095,0.0754,0.0039,-0.001
+S0399,Mom & Baby,Preferred+,Stable,0.0446,,unclear,29.6799,32.8481,0.0244,0.0335,0.0435
+S0570,Electronics,Preferred+,Stable,0.0445,,unclear,37.8715,44.2052,0.0721,-0.005,0.0876
+S0380,Mom & Baby,Preferred+,Stable,0.0431,,unclear,37.5223,41.8607,-0.0048,0.0649,0.0493
+S0237,Fashion,Preferred+,Stable,0.0429,,unclear,37.501,41.5426,0.0576,-0.0315,0.0762
+S0123,Home & Living,Preferred+,Stable,0.0428,,unclear,17.9026,18.1316,0.0389,-0.0721,0.0459
+S0179,Home & Living,Preferred+,Stable,0.0409,,unclear,60.1506,70.5575,0.02,0.057,0.0826
+S0442,Beauty,Mall Official,Stable,0.0404,,unclear,35.465,43.0155,0.0463,0.0828,0.0639
+S0338,Beauty,Preferred+,Stable,0.0403,,unclear,54.2058,69.2101,0.1464,0.0394,0.0586
+S0310,Home & Living,Mall Flagship,Stable,0.0402,,unclear,112.7525,130.2704,0.0641,0.0357,0.0446
+S0164,Beauty,Mall Flagship,Stable,0.0397,,unclear,182.9701,222.2544,-0.0069,0.1316,0.0699
+S0238,Beauty,Preferred+,Stable,0.0396,,unclear,48.2493,54.3496,0.0283,0.0142,0.0765
+S0068,Beauty,Preferred+,Stable,0.0395,,unclear,49.8084,60.9802,0.0416,0.0813,0.0795
+S0309,Beauty,Mall Flagship,Stable,0.039,,unclear,136.2924,155.7465,0.0553,0.0475,0.0307
+S0566,Home & Living,Preferred+,Stable,0.0389,,unclear,53.3828,55.6418,0.0518,-0.0429,0.0325
+S0532,Beauty,Mall Official,Stable,0.0383,,unclear,60.1846,73.5025,0.0651,0.0173,0.1174
+S0438,Fashion,Mall Official,Stable,0.0382,,unclear,52.997,72.9777,0.0887,0.1562,0.075
+S0250,Electronics,Mall Flagship,Stable,0.0381,,unclear,158.146,209.2382,0.1256,0.0475,0.1068
+S0222,Beauty,Mall Flagship,Stable,0.0381,,unclear,197.8978,223.4035,0.0451,0.0165,0.0596
+S0398,Beauty,Mall Official,Stable,0.0381,,unclear,112.8923,131.3099,0.0091,0.1065,0.0355
+S0429,Home & Living,Preferred+,Stable,0.0376,,unclear,18.7411,19.9849,0.0369,-0.0411,0.0684
+S0444,Mom & Baby,Mall Official,Stable,0.0375,,unclear,89.2588,96.7165,0.0863,-0.0486,0.0425
+S0346,Mom & Baby,Mall Official,Stable,0.0371,,unclear,49.389,53.1218,0.04,0.0439,-0.0111
+S0540,Fashion,Preferred+,Stable,0.0367,,unclear,120.6619,143.6208,0.0141,0.1211,0.039
+S0215,Home & Living,Mall Official,Stable,0.0365,,unclear,34.6367,39.5791,0.0668,0.0228,0.0438
+S0417,Home & Living,Preferred+,Stable,0.0363,,unclear,27.8553,36.7208,0.0786,0.1466,0.0511
+S0356,Beauty,Mall Official,Stable,0.0357,,unclear,118.0884,133.8165,0.0305,0.0677,0.0268
+S0407,Fashion,Mall Official,Stable,0.0347,,unclear,119.6666,134.745,0.0288,0.0533,0.0366
+S0349,Electronics,Preferred+,Stable,0.0344,,unclear,27.2151,32.2689,0.061,-0.001,0.1104
+S0391,Home & Living,Preferred+,Stable,0.0344,,unclear,68.5203,72.2118,0.0182,-0.005,0.0393
+S0475,Fashion,Mall Official,Stable,0.0344,,unclear,210.4139,264.419,0.0503,0.0623,0.1159
+S0484,Mom & Baby,Preferred+,Stable,0.0344,,unclear,86.2311,103.623,0.0689,0.0741,0.0407
+S0055,Electronics,Mall Official,Stable,0.0343,,unclear,98.1692,139.3525,0.072,0.1927,0.0855
+S0577,Fashion,Mall Flagship,Stable,0.0337,,unclear,192.9271,233.4869,0.0653,0.0305,0.0951
+S0545,Home & Living,Mall Flagship,Stable,0.0333,,unclear,67.5467,72.6803,0.0272,-0.007,0.053
+S0422,Home & Living,Mall Official,Stable,0.0328,,unclear,58.8304,61.2151,0.1004,-0.1146,0.054
+S0158,Electronics,Mall Official,Stable,0.0326,,unclear,108.1906,123.1207,0.0335,0.072,0.0238
+S0271,Fashion,Mall Official,Stable,0.0323,,unclear,108.0289,132.2666,0.0183,0.1164,0.0677
+S0243,Fashion,Preferred+,Stable,0.0323,,unclear,71.7482,85.7788,0.0902,0.0288,0.0596
+S0130,Electronics,Mall Official,Stable,0.0319,,unclear,84.6501,113.696,0.0757,0.1167,0.1026
+S0226,Beauty,Preferred+,Stable,0.0318,,unclear,39.5724,53.5049,0.0782,0.0968,0.1266
+S0435,Mom & Baby,Mall Flagship,Stable,0.031,,unclear,99.3072,116.4588,0.0009,0.1295,0.0288
+S0046,Home & Living,Preferred+,Stable,0.031,,unclear,74.1413,80.8823,0.0747,-0.0457,0.058
+S0491,Electronics,Mall Official,Stable,0.0296,,unclear,190.0478,257.7481,0.0501,0.2139,0.0407
+S0492,Electronics,Preferred+,Stable,0.0293,,unclear,74.6145,97.0201,0.0667,0.1402,0.0556
+S0111,Home & Living,Preferred+,Stable,0.0272,,unclear,26.5361,32.6097,0.0857,0.0628,0.0576
+S0011,Electronics,Preferred+,Stable,0.0271,,unclear,44.7635,74.6364,0.147,0.251,0.1132
+S0110,Fashion,Preferred+,Stable,0.027,,unclear,26.163,33.5802,0.0372,0.1589,0.0535
+S0249,Home & Living,Preferred+,Stable,0.0254,,unclear,20.7028,24.4498,0.1034,0.0165,0.0465
+S0558,Beauty,Preferred+,Stable,0.024,,unclear,82.701,93.0152,0.0676,-0.0083,0.0582
+S0550,Beauty,Mall Official,Stable,0.0234,,unclear,59.1239,79.9868,0.1569,0.062,0.0833
+S0265,Beauty,Mall Official,Stable,0.0232,,unclear,262.2425,343.4414,0.1169,0.0719,0.081
+S0335,Mom & Baby,Mall Flagship,Stable,0.023,,unclear,143.1247,163.5459,0.1031,0.046,-0.0157
+S0554,Beauty,Preferred+,Stable,0.0228,,unclear,71.3677,89.0165,0.0948,0.0906,0.0355
+S0404,Fashion,Preferred+,Stable,0.0228,,unclear,13.9003,17.7439,0.1025,0.0874,0.0543
+S0543,Fashion,Preferred+,Stable,0.0224,,unclear,83.577,99.3209,0.0398,0.0027,0.1301

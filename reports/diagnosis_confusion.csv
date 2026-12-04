@@ -1,0 +1,6 @@
+true_cause,campaign_dropoff,price_gap,rating_decline,slow_delivery,stock_out,unclear
+campaign_dropoff,23,0,0,0,0,0
+price_gap,0,44,0,0,0,1
+rating_decline,0,0,20,0,0,1
+slow_delivery,0,0,0,33,0,0
+stock_out,0,0,0,0,37,0
