@@ -144,7 +144,7 @@
         <span>Subject</span><span><b>${AL.n_act} strategic sellers to bring back into the next two mega campaigns</b></span></div>
       <p class="lead">${AL.n_act} sellers in this cycle stopped joining campaigns. Their plans are worth about ${VND(AL.rec_act)} per four weeks. Below is what each needs from your team and what we will ask the seller to commit.</p>
       <table><thead><tr><th>Seller</th><th>Campaigns joined</th><th>Plan</th><th class="num">Recoverable / 4 wks</th></tr></thead><tbody>
-      ${AL.sellers.map(r => `<tr${r.id === C.id ? ' style="background:#f3f7fd"' : ""}><td><b>${r.id}</b><div class="sub">${r.cat} · ${r.seg}</div></td>
+      ${AL.sellers.map(r => `<tr${r.id === C.id ? ' style="background:var(--brand-soft)"' : ""}><td><b>${r.id}</b><div class="sub">${r.cat} · ${r.seg}</div></td>
         <td>${p0(r.base)} → <b>${p0(r.now)}</b><div class="sub">baseline → last 4 weeks</div></td><td>${esc(r.action)}</td><td class="num">${vnd(r.rec)}</td></tr>`).join("")}
       </tbody></table>
       <h4>What I am asking your team for</h4>
@@ -215,7 +215,7 @@
       <div class="decision"><span class="tag2 ${decWarn ? "warn" : ""}">Week ${TR.mid}: ${TR.mid_decision}</span>
         <div>Campaign participation is ${p0(midRow.signal)}, up from ${p0(TR.mid_start)} at week ${C.week} against a goal of ${p0(TR.mid_goal)}: ${Math.round(TR.mid_progress * 100)}% of the way there. GMV is ${VND(midRow.actual)} against ${VND(midRow.planned)} planned. The rule agreed in advance: switch to the fallback (<i>${esc(B.fallback)}</i>) if participation is less than halfway to the goal by this week. ${TR.mid_progress >= 0.5 ? "It is past halfway, so the plan continues." : "It is not, so we switch."}</div></div>
       <table><thead><tr><th>Week</th><th class="num">Planned GMV</th><th class="num">Actual GMV</th><th class="num">vs. plan</th><th class="num">Campaigns joined</th><th>Status</th></tr></thead><tbody>
-      ${TR.rows.map(r => `<tr${r.week === TR.mid ? ' style="background:#f3f7fd"' : ""}><td>Week ${r.week}${r.week === C.launch ? " · launch" : r.week === TR.mid ? " · check" : ""}</td>
+      ${TR.rows.map(r => `<tr${r.week === TR.mid ? ' style="background:var(--brand-soft)"' : ""}><td>Week ${r.week}${r.week === C.launch ? " · launch" : r.week === TR.mid ? " · check" : ""}</td>
         <td class="num">${vnd(r.planned)}</td><td class="num">${vnd(r.actual)}</td><td class="num">${pct(r.actual / r.planned - 1)}</td>
         <td class="num">${p0(r.signal)}</td><td>${status(r.status)}</td></tr>`).join("")}
       </tbody></table>
@@ -286,7 +286,7 @@
       <h3>${GR.id} · ${GR.cat} · ${GR.seg} · stable</h3>
       <p>Compared with the top quarter of similar stores, ${GR.id}'s biggest gap is <b>${SIG[GR.lever].toLowerCase()}</b>. Closing half of that gap is sized at <b>${pct(GR.up_pct)}</b>, about ${VND(GR.up)} per four weeks on ${VND(GR.now)} a week today.</p>
       <table><thead><tr><th>Lever</th><th class="num">${GR.id} now</th><th class="num">Peer top quarter</th><th>Estimated GMV gain if fully closed</th></tr></thead><tbody>
-      ${lv.map(([k, v]) => `<tr${k === GR.lever ? ' style="background:#f3f7fd"' : ""}><td>${SIG[k]}</td><td class="num">${lvl(k, v.now)}</td><td class="num">${lvl(k, v.target)}</td>
+      ${lv.map(([k, v]) => `<tr${k === GR.lever ? ' style="background:var(--brand-soft)"' : ""}><td>${SIG[k]}</td><td class="num">${lvl(k, v.now)}</td><td class="num">${lvl(k, v.target)}</td>
         <td><div class="hbar" style="grid-template-columns:1fr 46px;margin:0"><div class="tr"><span style="width:${v.gain / maxGain * 100}%;background:${k === GR.lever ? css("--blue") : css("--neutral")}"></span></div><span class="val">${v.gain > 0 ? pct(Math.expm1(v.gain)) : "–"}</span></div></td></tr>`).join("")}
       </tbody></table>
       <h4>Proposed pilot: ${esc(GR.play)}</h4>

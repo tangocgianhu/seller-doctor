@@ -22,10 +22,10 @@ SURFACE = "#ffffff"
 NEUTRAL = "#c3c8d1"
 
 # categorical slots in fixed order (validated: adjacent CVD dE >= 11.8 light)
-BLUE, ORANGE, AQUA, YELLOW, MAGENTA = "#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"
+BLUE, INDIGO, AQUA, YELLOW, MAGENTA = "#257de0", "#5a3fc0", "#00b894", "#f2a600", "#ee7fac"
 CAUSE_COLOR = {
     "price_gap": BLUE,
-    "stock_out": ORANGE,
+    "stock_out": INDIGO,
     "campaign_dropoff": AQUA,
     "slow_delivery": YELLOW,
     "rating_decline": MAGENTA,
@@ -351,7 +351,7 @@ def action_matrix(plan: pd.DataFrame, labels: dict, path: Path) -> None:
 
 
 # ---------------------------------------------------------------- 08 growth
-LEVER_COLOR = {"price_gap": BLUE, "oos_rate": ORANGE, "campaign_rate": AQUA, "ship_days": YELLOW, "rating": MAGENTA}
+LEVER_COLOR = {"price_gap": BLUE, "oos_rate": INDIGO, "campaign_rate": AQUA, "ship_days": YELLOW, "rating": MAGENTA}
 
 
 def growth_headroom(growth: pd.DataFrame, plays: dict, path: Path, top_n: int = 12) -> None:
@@ -439,7 +439,7 @@ def did_figure(panel: pd.DataFrame, treated: set, es: pd.DataFrame, res: dict, t
 
 # ---------------------------------------------------------------- banner
 def banner(path_png: Path, size=(12.8, 6.4), dpi=100, title_y=0.62) -> None:
-    bg = "#101826"
+    bg = "#ee4d2d"
     fig = plt.figure(figsize=size, dpi=dpi)
     fig.patch.set_facecolor(bg)
     ax = fig.add_axes([0.52, 0.16, 0.43, 0.62])
@@ -456,28 +456,28 @@ def banner(path_png: Path, size=(12.8, 6.4), dpi=100, title_y=0.62) -> None:
     y = base - drop
     rec = np.r_[y[:31], y[30] + np.cumsum(np.full(9, 3.0)) + rng.normal(0, 1, 9)]
     for lvl in (60, 80, 100, 120):
-        ax.axhline(lvl, color="#223046", lw=0.8)
-    ax.plot(x[:31], y[:31], color="#e8edf5", lw=2.6, solid_capstyle="round")
-    ax.plot(x[30:], y[30:], color="#e8edf5", lw=1.6, ls=(0, (2, 3)), alpha=0.55)
-    ax.plot(x[30:], rec[30:], color=BLUE, lw=2.6, solid_capstyle="round")
-    ax.scatter([23], [y[23]], s=180, color="#f18a59", zorder=4, edgecolor=bg, linewidth=3)
-    ax.annotate("early warning", (23, y[23]), xytext=(10, 64), textcoords="data", color="#f18a59",
-                fontsize=11, arrowprops=dict(arrowstyle="-", color="#f18a59", lw=1))
-    ax.annotate("action", (31, rec[31]), xytext=(33.5, 66), color=BLUE, fontsize=11,
-                arrowprops=dict(arrowstyle="-", color=BLUE, lw=1))
+        ax.axhline(lvl, color="#f37a5f", lw=0.8)
+    ax.plot(x[:31], y[:31], color="#ffffff", lw=2.6, solid_capstyle="round")
+    ax.plot(x[30:], y[30:], color="#ffffff", lw=1.6, ls=(0, (2, 3)), alpha=0.6)
+    ax.plot(x[30:], rec[30:], color="#1d2433", lw=2.8, solid_capstyle="round")
+    ax.scatter([23], [y[23]], s=180, color="#ffd34d", zorder=4, edgecolor=bg, linewidth=3)
+    ax.annotate("early warning", (23, y[23]), xytext=(10, 64), textcoords="data", color="#fff3c4",
+                fontsize=11, arrowprops=dict(arrowstyle="-", color="#fff3c4", lw=1))
+    ax.annotate("action", (31, rec[31]), xytext=(33.5, 66), color="#1d2433", fontsize=11,
+                arrowprops=dict(arrowstyle="-", color="#1d2433", lw=1))
     ax.set_ylim(55, 125)
     fig.text(0.06, title_y, "Seller Doctor", fontsize=44, weight="bold", color="#ffffff", va="bottom")
     fig.text(0.06, title_y - 0.05,
              "Early warning, root-cause diagnosis and an owned\naction playbook for key strategic sellers.",
-             fontsize=15, color="#b7c1d1", va="top", linespacing=1.45)
+             fontsize=15, color="#fff1ec", va="top", linespacing=1.45)
     steps = ["Triage", "Diagnose", "Prescribe", "Follow up"]
     x0 = 0.06
     for i, s in enumerate(steps):
         w = 0.022 + 0.0095 * len(s)
         fig.patches.append(FancyBboxPatch((x0, title_y - 0.33), w, 0.065, boxstyle="round,pad=0,rounding_size=0.012",
-                                          transform=fig.transFigure, facecolor="#1b2638", edgecolor="#2c3a52", lw=1))
-        fig.text(x0 + w / 2, title_y - 0.33 + 0.0325, s, ha="center", va="center", fontsize=11.5, color="#dfe6f0")
+                                          transform=fig.transFigure, facecolor="#f26a4a", edgecolor="#f9a892", lw=1))
+        fig.text(x0 + w / 2, title_y - 0.33 + 0.0325, s, ha="center", va="center", fontsize=11.5, color="#ffffff")
         x0 += w + 0.012
-    fig.text(0.06, 0.07, "Initiative concept by Ta Ngoc Gia Nhu  ·  synthetic data demo", fontsize=10.5, color="#7f8ba0")
+    fig.text(0.06, 0.07, "Initiative concept by Ta Ngoc Gia Nhu  ·  synthetic data demo", fontsize=10.5, color="#ffd9cd")
     fig.savefig(path_png, dpi=dpi, facecolor=bg)
     plt.close(fig)

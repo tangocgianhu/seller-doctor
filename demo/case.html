@@ -11,29 +11,30 @@
     --surface: #ffffff; --page: #f5f6f8; --line: #e7e9ee; --line-2: #d9dde4;
     --ink: #1d2433; --ink-2: #5b6473; --ink-3: #8a919e;
     --blue: #257de0; --aqua: #00b894; --neutral: #b9bfc9; --loss: #dc3c3d;
-    --c-price_gap: #257de0; --c-stock_out: #f47230; --c-campaign_dropoff: #00b894;
+    --c-price_gap: #257de0; --c-stock_out: #5a3fc0; --c-campaign_dropoff: #00b894;
     --c-slow_delivery: #f2a600; --c-rating_decline: #ee7fac; --c-unclear: #c3c8d1;
     --s-decline: #dc3c3d; --s-high: #f18a59; --s-watch: #fbb315; --s-good: #0aac23;
     --radius: 10px;
+    --brand: #ee4d2d; --brand-ink: #c93416; --brand-soft: #fff3ef; --brand-line: #f8c6b8;
   }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink);
          background: var(--page); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
-  a { color: var(--blue); text-decoration: none; }
+  a { color: var(--brand-ink); text-decoration: none; }
   a:hover { text-decoration: underline; }
-  header { background: #101826; color: #fff; }
+  header { background: linear-gradient(135deg, #f05a2e 0%, #ee4d2d 45%, #d8361c 100%); color: #fff; }
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
   .top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
   .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; letter-spacing: -0.01em; }
-  .tag { font-size: 12px; font-weight: 500; color: #b7c1d1; border: 1px solid #2c3a52; background: #1b2638; padding: 4px 10px; border-radius: 999px; }
+  .tag { font-size: 12px; font-weight: 500; color: rgba(255,255,255,.86); border: 1px solid rgba(255,255,255,.45); background: rgba(255,255,255,.14); padding: 4px 10px; border-radius: 999px; }
   .top nav { display: flex; gap: 18px; }
-  .top nav a { color: #b7c1d1; font-size: 13px; }
+  .top nav a { color: rgba(255,255,255,.86); font-size: 13px; }
   .hero { padding: 10px 0 34px; max-width: 900px; }
-  .hero .eyebrow { color: #7fb4f0; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .hero .eyebrow { color: #ffe0d6; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
   .hero h1 { font-size: 30px; line-height: 1.2; margin: 6px 0 10px; letter-spacing: -0.02em; }
-  .hero p { color: #b7c1d1; margin: 0; font-size: 15.5px; }
+  .hero p { color: rgba(255,255,255,.86); margin: 0; font-size: 15.5px; }
 
-  .steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; background: var(--surface); border: 1px solid var(--line);
+  .steps { border-top: 3px solid var(--brand) !important; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; background: var(--surface); border: 1px solid var(--line);
            border-radius: var(--radius); transform: translateY(-20px); overflow: hidden; }
   .steps a { display: block; padding: 12px 14px; color: var(--ink); border-right: 1px solid var(--line); }
   .steps a:last-child { border-right: 0; }
@@ -86,9 +87,9 @@
   .status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; white-space: nowrap; }
   .status i { width: 8px; height: 8px; border-radius: 2px; }
   .grp { font-size: 11.5px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--ink-2); white-space: nowrap; }
-  .grp.act { border-color: #b9d5f5; color: #1d5fae; background: #f3f7fd; }
+  .grp.act { border-color: var(--brand-line); color: var(--brand-ink); background: var(--brand-soft); }
 
-  .callout { border-left: 3px solid var(--blue); background: #f3f7fd; padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 14px 0; font-size: 13.5px; }
+  .callout { border-left: 3px solid var(--brand); background: var(--brand-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 14px 0; font-size: 13.5px; }
   .callout.grey { border-color: var(--ink-3); background: #f6f7f9; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 
@@ -100,10 +101,10 @@
   .slide .brandline { position: absolute; left: 26px; bottom: 12px; font-size: 11px; color: var(--ink-3); }
   .slide h5 { font-size: 17px; line-height: 1.25; margin: 0 0 10px; letter-spacing: -0.01em; max-width: 92%; }
   .slide .sbody { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; font-size: 13px; }
-  .slide.title { background: #101826; color: #fff; border-color: #101826; justify-content: flex-end; }
+  .slide.title { background: linear-gradient(135deg, #f05a2e 0%, #ee4d2d 45%, #d8361c 100%); color: #fff; border-color: #e0472a; justify-content: flex-end; }
   .slide.title h5 { font-size: 24px; max-width: 80%; }
-  .slide.title .sub2 { color: #b7c1d1; font-size: 13px; }
-  .slide.title .no, .slide.title .brandline { color: #6c7890; }
+  .slide.title .sub2 { color: rgba(255,255,255,.86); font-size: 13px; }
+  .slide.title .no, .slide.title .brandline { color: rgba(255,255,255,.7); }
   .big3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .big3 > div { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
   .big3 .k { font-size: 12px; color: var(--ink-2); }
@@ -142,7 +143,7 @@
   <div class="wrap">
     <div class="top">
       <div class="brand">
-        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1b2638"/><path d="M5 17h5l3-7 4 13 3-8 2 2h5" fill="none" stroke="#257de0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#ffffff"/><path d="M5 17h5l3-7 4 13 3-8 2 2h5" fill="none" stroke="#ee4d2d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Seller Doctor <span class="tag">Concept demo · synthetic data</span>
       </div>
       <nav><a href="index.html">Triage board</a><a href="https://github.com/tangocgianhu/seller-doctor">Code on GitHub</a></nav>
@@ -171,7 +172,7 @@
   Every seller, figure and outcome on this page comes from the synthetic run in <code>seller_doctor/simulate.py</code>; the recovery after week 42 is planted by the simulation so the follow-up can be checked against a known answer. Team names, meeting rhythm and documents show how I would run the role; they are assumptions, not a description of any company's internal process.
 </footer>
 
-<script src="case_data.js?v=4"></script>
-<script src="case.js?v=4"></script>
+<script src="case_data.js?v=5"></script>
+<script src="case.js?v=5"></script>
 </body>
 </html>
