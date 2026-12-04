@@ -103,15 +103,6 @@ campaign_dropoff:
   owner: Campaigns, Ads & Livestream
   kpi: Campaign participation back above 70%
   options:
-    - id: brand_day
-      name: Brand Day with a livestream marathon and homepage placement
-      when: {segment_in: [Mall Flagship], min_base_gmv_wk: 185, max_oos_now: 0.08}
-      why: Large official brand with stock in place; a dedicated brand day brings the most traffic back at once.
-      effort: 4
-      expected_recovery: 0.65
-      seller_commits: An exclusive bundle or launch for the day, deeper brand-funded vouchers, stock cover for 3x normal demand and hosts for the livestream.
-      platform_provides: A Brand Day slot in the next campaign, homepage and campaign-page placement, a livestream marathon slot and platform vouchers on top.
-      first_step: Propose the Brand Day to the brand's e-commerce lead with last year's campaign results and a stock check.
     - id: joint_campaign_plan
       name: Joint campaign plan with a livestream and ads package
       when: {min_base_gmv_wk: 250}
@@ -139,16 +130,6 @@ campaign_dropoff:
       seller_commits: Join the next two mega campaigns.
       platform_provides: Reserved campaign slots.
       first_step: Walk the seller through the next two campaign briefs.
-    - id: traffic_boost
-      name: Co-funded ads credit and a placement for two weeks
-      role: bridge
-      when: {traffic_led: true, max_oos_now: 0.08}
-      why: The loss is in traffic and shoppers who arrive still buy, so paid exposure converts.
-      effort: 1
-      expected_recovery: 0
-      seller_commits: Match the ads credit and keep top SKUs in stock.
-      platform_provides: Ads credit and a flash-deal or category-page placement for two weeks.
-      first_step: Book two weeks of co-funded search and discovery ads on the top five SKUs.
 
 slow_delivery:
   label: Slower delivery

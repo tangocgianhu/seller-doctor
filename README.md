@@ -1,10 +1,9 @@
 <p align="center">
-  <img src="assets/banner_orange.png" alt="Seller Doctor: early warning, root-cause diagnosis and an owned action playbook for key strategic sellers" width="100%">
+  <img src="assets/banner.png" alt="Seller Doctor: early warning, root-cause diagnosis and an owned action playbook for key strategic sellers" width="100%">
 </p>
 
 <p align="center">
   <a href="https://tangocgianhu.github.io/seller-doctor/demo/"><b>Live demo</b></a> ·
-  <a href="https://tangocgianhu.github.io/seller-doctor/demo/case.html"><b>Case study</b></a> ·
   <a href="docs/initiative_memo.md">One-page memo</a> ·
   <a href="docs/90_day_plan.md">90-day plan</a> ·
   <a href="docs/methodology.md">Methodology</a>
@@ -81,9 +80,7 @@ Campaign and stock-out fixes need the least coordination, so they are the quick 
 
 ### 5. From a cause to a plan the seller signs up to
 
-A cause is not yet a plan. The solution library holds two or three options per cause, and the choice depends on the seller. A Mall store with a wide price gap is offered an exclusive bundle; a Preferred+ store with the same gap gets a structured repricing; a small gap gets a co-funded voucher. Every option says what the seller commits, what the platform provides, the first step and the KPI. The largest flagship brands with stock in place are offered a Brand Day: a dedicated day with a livestream marathon, homepage placement and platform vouchers on top of brand-funded ones. Where a quick action can run in parallel it is added as a bridge: a competitor price watch, redirecting traffic to in-stock SKUs, or co-funded ads credit when the loss is in traffic and shoppers who arrive still buy.
-
-Extra exposure is always bought through labelled ads, placements and campaign slots. Search and recommendation ranking belong to the teams that tune them for shoppers; quietly ranking one partner higher would trade relevance and fairness to other sellers for one account's numbers.
+A cause is not yet a plan. The solution library holds two or three options per cause, and the choice depends on the seller. A Mall store with a wide price gap is offered an exclusive bundle; a Preferred+ store with the same gap gets a structured repricing; a small gap gets a co-funded voucher. Every option says what the seller commits, what the platform provides, the first step and the KPI. Where a quick action can run in parallel (a competitor price watch, redirecting traffic to in-stock SKUs) it is added as a bridge.
 
 For each of the top sellers the pipeline writes a one-page **action brief** (`reports/briefs/`, for example [S0538](reports/briefs/S0538.md)): the ask, the situation in numbers, the recommended plan, a 30-day timeline with a switch to the fallback option in week 3 if the KPI is not moving, weekly KPIs and the options considered. In the demo the same brief opens from the seller panel and can be printed or saved as PDF, ready to bring to a seller call.
 
@@ -103,48 +100,9 @@ Flagged sellers are split at random into a playbook group and a holdout. In the 
 
 ## The board a KAM would open on Monday
 
-<a href="https://tangocgianhu.github.io/seller-doctor/demo/"><img src="assets/board_orange.png" alt="Seller Doctor triage board"></a>
+<a href="https://tangocgianhu.github.io/seller-doctor/demo/"><img src="assets/demo_screenshot.png" alt="Seller Doctor triage board"></a>
 
 The [live demo](https://tangocgianhu.github.io/seller-doctor/demo/) is a static page built from the pipeline output: switch between *Recover* and *Grow*, filter by state, category or cause, click a seller to read the diagnosis and the recommended plan with its alternatives, and open the one-page brief.
-
-## A case: eight weeks with one seller
-
-<a href="https://tangocgianhu.github.io/seller-doctor/demo/case.html"><img src="assets/case_orange.png" alt="Case study page: eight weeks with one strategic seller"></a>
-
-The [case study](https://tangocgianhu.github.io/seller-doctor/demo/case.html) follows S0538 through the documents the role produces in one cycle, all generated from the same run:
-
-| Week | Document | For |
-|---|---|---|
-| 40, Monday | Seller health report: who is slipping, money at stake, load per owner team, decisions needed | Team lead |
-| 40 | Alignment note with Campaigns, Ads & Livestream: the sellers, what is asked of the team, who does what | Owner team |
-| 41 | Six-slide business review: the seller's own numbers, a peer comparison and a clear ask | Seller |
-| 42-49 | Weekly tracker against the planned path, with a mid-point check agreed in advance, and a held-out seller with the same problem for comparison | KAM |
-| 50 | Results review: uplift vs. holdout across the cohort, plan vs. measured by cause, go / adjust / extend | Leadership |
-
-It ends with a growth play for a healthy account from the same week. Team names and meeting rhythm show how I would run the role; they are assumptions, not a description of any company's process.
-
-## Roadmap: AI-assisted briefs
-
-Today every plan is rule-based. The owner teams write the options once in `config/playbook.yaml`, and the pipeline picks one and fills in the numbers. That is deliberate: every recommendation can be traced to a rule and a figure, and the content belongs to the teams who carry it out.
-
-Once the loop runs on real data, the next step I would propose is a language model for the parts that are about words rather than numbers:
-
-| Layer | Does | Does not |
-|---|---|---|
-| Models (triage, diagnosis, uplift) | Decide which sellers, why, and how much money | |
-| Retrieval over internal knowledge | Find similar past cases, current campaign and voucher rules, notes from earlier seller reviews | Invent policy |
-| Language model | Draft the brief and the review deck in the seller's context, summarise past conversations, suggest an option from similar cases with sources | Calculate or change a number |
-| KAM | Edits and approves before anything reaches a seller | |
-
-Design rules:
-
-- **Numbers come only from the pipeline.** Generated text refers to them, and a check rejects any figure that is not in the input.
-- **Every suggestion cites its source**, such as a past case or a policy page, so the KAM can check it in a click.
-- **Seller data stays inside the company**: an internally hosted model or an enterprise agreement, never a public endpoint.
-- **Retrieval does not retrain anything.** The learning loop is still the measured uplift that updates the playbook.
-- **Judged on use, not on demos**: share of drafts sent with light edits, time saved per brief, and whether uplift holds against rule-based briefs, compared pod by pod.
-
-Phasing: a Streamlit prototype for one pod with AI drafts next to the rule-based ones; an evaluation on acceptance and errors; then integration into the tool the team already uses.
 
 ## Run it
 
@@ -172,14 +130,12 @@ seller_doctor/
   growth.py       peer benchmark and growth play for stable sellers
   evaluate.py     randomised holdout, DiD and event study
   viz.py          chart style and figure builders
-  case.py         case study data for one seller across the eight weeks
   pipeline.py     runs the loop and writes every output
 config/playbook.yaml     solution library: options per cause, conditions, commitments
 config/growth_plays.yaml growth play per lever
 reports/                 figures, triage board, action_plan.csv, growth_opportunities.csv,
                          briefs/, metrics.json
-demo/                    static board (index.html, app.js, data.js) and case study
-                         (case.html, case.js, case_data.js) on GitHub Pages
+demo/                    static board (index.html, app.js, data.js) on GitHub Pages
 docs/                    memo, 90-day plan, methodology, market audit template
 tests/                   unit tests
 ```

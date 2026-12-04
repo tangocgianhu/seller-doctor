@@ -48,10 +48,6 @@ def fits(when: dict, ctx: dict) -> bool:
         return False
     if "min_base_gmv_wk" in when and ctx["base_gmv_wk"] < when["min_base_gmv_wk"]:
         return False
-    if "max_oos_now" in when and ctx.get("oos_now", 0.0) > when["max_oos_now"]:
-        return False
-    if when.get("traffic_led") and not (ctx.get("traffic", 0.0) <= -0.10 and ctx.get("conversion", 0.0) >= -0.05):
-        return False  # paid traffic only helps when the leak is traffic and conversion is intact
     return True
 
 
@@ -81,9 +77,6 @@ def prescribe(flagged: pd.DataFrame, playbook: dict) -> pd.DataFrame:
             state=getattr(r, "tier", ""),
             worsening=worsening(r, cause) if hasattr(r, "now_price_gap") else 0.0,
             base_gmv_wk=float(r.gmv_base_wk),
-            oos_now=float(getattr(r, "now_oos_rate", 0.0)),
-            traffic=float(getattr(r, "traffic", 0.0)),
-            conversion=float(getattr(r, "conversion", 0.0)),
         )
         pick, alts, bridge = choose(entry, ctx)
         gap = max(r.gmv_base_wk - r.gmv_recent_wk, 0) * 4

@@ -43,7 +43,6 @@ class SimConfig:
     shock_share: float = 0.42
     shock_window: tuple[int, int] = (18, 50)
     treat_week: int = 42          # week the playbook goes live for treated sellers
-    signal_recovery: float = 0.85  # share of the cause signal's drift a treated seller reverses
     score_week: int = 40          # "today" for triage + diagnosis
     true_recovery: float = 0.55   # share of the shock a playbook action reverses
     seed: int = 7
@@ -164,10 +163,6 @@ def simulate(cfg: SimConfig | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
     return pd.DataFrame(sellers), pd.concat(rows, ignore_index=True)
 
 
-CAUSE_SIGNAL_COL = {"price_gap": "price_gap", "stock_out": "oos_rate", "campaign_dropoff": "campaign_rate",
-                    "slow_delivery": "ship_days", "rating_decline": "rating"}
-
-
 def apply_playbook(
     sellers: pd.DataFrame,
     weekly: pd.DataFrame,
@@ -177,14 +172,12 @@ def apply_playbook(
     """Re-simulate post-launch weeks for treated sellers with part of the shock reversed.
 
     Used only to give the follow-up step a known, planted effect to recover.
-    The operational signal behind the cause also moves back towards baseline,
-    so the KPI a KAM would track has something to show. The control group is
-    left untouched.
+    The control group is left untouched.
     """
     cfg = cfg or SimConfig()
     rng = np.random.default_rng(cfg.seed + 1)
     out = weekly.copy()
-    for sid in sorted(treated_ids):  # sorted so the random draws do not depend on set order
+    for sid in treated_ids:
         m = (out.seller_id == sid) & (out.week >= cfg.treat_week)
         s = sellers.loc[sellers.seller_id == sid].iloc[0]
         if s.true_cause == "none":
@@ -197,10 +190,4 @@ def apply_playbook(
         cur = out.loc[m, "gmv"].to_numpy()
         lift = np.maximum(target - cur, 0) * k
         out.loc[m, "gmv"] = cur + lift * rng.lognormal(0, 0.05, len(w))
-        sig = CAUSE_SIGNAL_COL.get(s.true_cause)
-        if sig:
-            b = base[sig].mean()
-            ks = cfg.signal_recovery * np.clip((w - cfg.treat_week + 1) / 3, 0, 1)
-            cur_s = out.loc[m, sig].to_numpy()
-            out.loc[m, sig] = cur_s + (b - cur_s) * ks
     return out

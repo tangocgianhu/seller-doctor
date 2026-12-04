@@ -14,13 +14,6 @@ campaign_rate:
   platform_provides: Priority slots, co-funded ads credit and one livestream per campaign.
   first_step: Show the seller its campaign participation against the top quartile of its peers.
   kpi: Campaign participation at or above the peer top quartile
-  variants:
-    - when: {segment_in: [Mall Flagship], min_gmv_now_wk: 185}
-      play: Brand Day with a livestream marathon
-      effort: 3
-      seller_commits: An exclusive bundle or launch for the day, brand-funded vouchers and stock for 3x normal demand.
-      platform_provides: A Brand Day slot, homepage placement, a livestream marathon slot and platform vouchers on top.
-      first_step: Propose a Brand Day in the next mega campaign with peer results and a stock plan.
 
 price_gap:
   label: Price competitiveness

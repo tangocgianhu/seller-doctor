@@ -132,18 +132,3 @@ def test_growth_only_for_stable_sellers():
     assert (g.upside_4w_m >= 0).all()
     assert g.top_lever.isin(list(G.DIRECTION)).all()
     assert (g.upside_pct <= np.expm1(G.CLOSURE * G.MAX_GAIN) + 1e-9).all()
-
-
-def test_brand_day_and_traffic_boost_conditions():
-    pb = load_playbook()
-    big = _seller("BIG", "Mall Flagship", 0.0, base_gmv=300.0, cause="campaign_dropoff")
-    big.update(base_campaign_rate=0.8, now_campaign_rate=0.1, traffic=-0.6, conversion=0.0)
-    oos = dict(big, seller_id="OOS", now_oos_rate=0.15)
-    small = dict(big, seller_id="SMALL", gmv_base_wk=120.0, gmv_recent_wk=70.0)
-    conv = dict(big, seller_id="CONV", traffic=-0.05, conversion=-0.5)
-    plan = prescribe(pd.DataFrame([big, oos, small, conv]), pb).set_index("seller_id")
-    assert plan.loc["BIG", "option_id"] == "brand_day"
-    assert plan.loc["OOS", "option_id"] != "brand_day"      # no brand day without stock
-    assert plan.loc["SMALL", "option_id"] != "brand_day"
-    assert plan.loc["BIG", "bridge"].startswith("Co-funded ads")
-    assert plan.loc["CONV", "bridge"] == ""                # paid traffic only when the leak is traffic
