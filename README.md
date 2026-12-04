@@ -20,7 +20,7 @@
 
 A key-account team usually learns that a strategic seller is in trouble from the monthly GMV report, after the damage is done. By then the conversation with the seller is about what went wrong, not about what to do next week.
 
-Seller Doctor is the working routine I would propose for a Key Strategic Seller team in its first 90 days: a weekly loop that **spots sellers who are starting to slip, explains why in operational terms, hands the fix to the team that owns it, and measures whether the fix worked.**
+Seller Doctor is the working routine I would propose for a Key Strategic Seller team in its first 90 days: a weekly loop that **spots sellers who are starting to slip, explains why in operational terms, turns the cause into a plan the seller and the owning team both sign up to, and measures whether it worked.** For sellers who are healthy, the same data points to the next growth play.
 
 This repository is a concept demo. It runs end to end on a synthetic portfolio of 600 sellers so the whole loop can be inspected, criticised and re-run. None of the numbers below describe a real marketplace or a real seller.
 
@@ -34,7 +34,8 @@ This repository is a concept demo. It runs end to end on a synthetic portfolio o
 |---|---|---|---|
 | **1. Triage** | Who is about to slip? | Landmark Cox model on four-week changes vs. each seller's own baseline | 12-week decline risk; state: *In decline / High / Watch / Stable* |
 | **2. Diagnose** | Why? | Exact split of GMV = traffic × conversion × basket, then within-seller elasticities of five operational signals | Primary root cause per seller |
-| **3. Prescribe** | Who fixes it, and what first? | Playbook (`config/playbook.yaml`) mapping cause → action, owner team, effort, KPI | Ranked action list with GMV at stake |
+| **3. Prescribe** | What do we do, and who does it? | Solution library (`config/playbook.yaml`): 2-3 options per cause, each with conditions, what the seller commits and what the platform provides | Chosen option per seller, alternatives, a one-page action brief |
+| **3b. Grow** | Where can healthy sellers grow? | Peer benchmark: each lever vs. the top quartile of the same category × segment, sized with the fitted elasticities | One growth play per stable seller with planned upside |
 | **4. Follow up** | Did it work? | Randomised holdout + difference-in-differences | Measured uplift with confidence interval |
 
 ```
@@ -75,9 +76,23 @@ Because the simulation plants one cause per affected seller, the diagnosis can b
 
 <img src="reports/figures/06_action_matrix.png" alt="Impact versus effort matrix of playbook actions">
 
-Pricing and campaign actions recover the most GMV for the least coordination, so they go first. Stock-outs are worth as much but need fulfilment and the seller's own operations, so they are planned as a project. The recovery shares behind these bubbles are planning assumptions in `config/playbook.yaml`, to be replaced by measured uplift after the first cohort.
+Campaign and stock-out fixes need the least coordination, so they are the quick wins. Price gaps are worth the most: about VND 3.1bn of the VND 9.8bn planned recovery per four weeks. Across the 178 flagged sellers, 49 have a plan with effort 2 or lower. The recovery shares behind these bubbles are planning assumptions in `config/playbook.yaml`, to be replaced by measured uplift after the first cohort.
 
-### 5. The follow-up measures uplift honestly
+### 5. From a cause to a plan the seller signs up to
+
+A cause is not yet a plan. The solution library holds two or three options per cause, and the choice depends on the seller. A Mall store with a wide price gap is offered an exclusive bundle; a Preferred+ store with the same gap gets a structured repricing; a small gap gets a co-funded voucher. Every option says what the seller commits, what the platform provides, the first step and the KPI. Where a quick action can run in parallel (a competitor price watch, redirecting traffic to in-stock SKUs) it is added as a bridge.
+
+For each of the top sellers the pipeline writes a one-page **action brief** (`reports/briefs/`, for example [S0538](reports/briefs/S0538.md)): the ask, the situation in numbers, the recommended plan, a 30-day timeline with a switch to the fallback option in week 3 if the KPI is not moving, weekly KPIs and the options considered. In the demo the same brief opens from the seller panel and can be printed or saved as PDF, ready to bring to a seller call.
+
+### 6. Growth mode: healthy sellers still have headroom
+
+<img src="reports/figures/08_growth_headroom.png" alt="Growth headroom of stable sellers by lever">
+
+Most strategic sellers are not in trouble, and they should not wait for a warning to get attention. For the 422 stable sellers, each lever is compared with the top quartile of peers in the same category and segment, and the gap is converted into GMV with the elasticities fitted in step 2. Each seller gets one play on its largest lever, sized on closing half of that gap. Together these plays are worth about VND 18.4bn per four weeks, +12% on the group's current GMV, and 393 sellers have a play worth 5% or more. Price competitiveness and rating are the most common gaps.
+
+This sizing is an association across sellers, not a measured effect, so the right next step is a small pilot with a holdout, the same way as in step 7.
+
+### 7. The follow-up measures uplift honestly
 
 <img src="reports/figures/07_follow_up_uplift.png" alt="Difference-in-differences: playbook vs holdout">
 
@@ -87,7 +102,7 @@ Flagged sellers are split at random into a playbook group and a holdout. In the 
 
 <a href="https://tangocgianhu.github.io/seller-doctor/demo/"><img src="assets/demo_screenshot.png" alt="Seller Doctor triage board"></a>
 
-The [live demo](https://tangocgianhu.github.io/seller-doctor/demo/) is a static page built from the pipeline output: filter by state, category or cause, click a seller, and read the diagnosis and the prescription with its owner, effort, first step and success KPI.
+The [live demo](https://tangocgianhu.github.io/seller-doctor/demo/) is a static page built from the pipeline output: switch between *Recover* and *Grow*, filter by state, category or cause, click a seller to read the diagnosis and the recommended plan with its alternatives, and open the one-page brief.
 
 ## Run it
 
@@ -110,13 +125,17 @@ seller_doctor/
   simulate.py     synthetic weekly seller panel with planted root causes
   triage.py       seasonal adjustment, decline definition, landmark Cox model
   diagnose.py     driver tree split and within-seller signal attribution
-  prescribe.py    playbook lookup, GMV at stake, priority
+  prescribe.py    option choice from the solution library, GMV at stake, priority
+  brief.py        one-page seller action brief (markdown and demo)
+  growth.py       peer benchmark and growth play for stable sellers
   evaluate.py     randomised holdout, DiD and event study
   viz.py          chart style and figure builders
   pipeline.py     runs the loop and writes every output
-config/playbook.yaml     cause -> action, owner, effort, KPI
-reports/                 figures, triage board, action plan, metrics.json
-demo/                    static triage board (GitHub Pages)
+config/playbook.yaml     solution library: options per cause, conditions, commitments
+config/growth_plays.yaml growth play per lever
+reports/                 figures, triage board, action_plan.csv, growth_opportunities.csv,
+                         briefs/, metrics.json
+demo/                    static board (index.html, app.js, data.js) on GitHub Pages
 docs/                    memo, 90-day plan, methodology, market audit template
 tests/                   unit tests
 ```
@@ -126,11 +145,12 @@ tests/                   unit tests
 - **Inputs.** Seller-week tables the team already has: sessions, orders, GMV, top-SKU stock, price vs. the cheapest comparable listing, campaign enrolment, delivery days, rating. A competitor price feed and a monthly manual audit of competing stores (template in `docs/market_audit_template.csv`) cover the outside view.
 - **Thresholds.** The 70%-for-three-weeks decline rule and the risk cut-offs are starting points to agree with the team, not fixed choices.
 - **Causes.** Five signals will not explain everything. Brand-side supply, a competitor launch or the seller's own-site promotions show up as *No single driver* and go to a KAM call before any action.
-- **Learning.** After each cohort, measured uplift per action replaces the planning recovery shares, and the impact × effort ranking updates itself.
+- **Options.** The conditions that pick an option (segment, how far the signal moved, seller size) and the effort scores are written to be argued over with the owner teams, then edited in YAML.
+- **Learning.** After each cohort, measured uplift per option replaces the planning recovery shares, and the ranking updates itself. The growth closure share (50%) is replaced the same way after the first growth pilot.
 
 ## Limitations
 
-The data is simulated, so the model fit and the diagnosis accuracy are upper bounds; they show the pipeline is wired correctly, not how well it will do on real sellers. The causal claim in step 4 rests on random assignment; without it, the estimate is only as good as the parallel-trends assumption. Nineteen of the 178 flagged sellers had no planted problem, a false-alarm cost the team would need to agree is acceptable.
+The data is simulated, so the model fit and the diagnosis accuracy are upper bounds; they show the pipeline is wired correctly, not how well it will do on real sellers. The causal claim in step 4 rests on random assignment; without it, the estimate is only as good as the parallel-trends assumption. Nineteen of the 178 flagged sellers had no planted problem, a false-alarm cost the team would need to agree is acceptable. Option conditions, recovery shares and the growth closure share are assumptions, not estimates; growth upside comes from differences between sellers and may overstate what one seller can gain.
 
 ---
 

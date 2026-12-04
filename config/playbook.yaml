@@ -1,53 +1,216 @@
-# Seller Doctor playbook
-# One entry per root cause. Effort is a 1-5 scale agreed with the owner team
-# (1 = a message from the KAM, 5 = a multi-team project). Expected recovery is
-# the share of the lost GMV we would plan to win back; treat it as a planning
-# assumption to be replaced by measured uplift after the first cohort.
+# Seller Doctor solution library
+#
+# One block per root cause. Each cause has several options. The first option
+# whose `when` conditions all hold is recommended; the rest are shown as
+# alternatives. Options marked `role: bridge` are quick holding actions that run
+# alongside the main fix rather than replace it.
+#
+# Conditions
+#   segment_in        seller segment (Mall Flagship / Mall Official / Preferred+)
+#   state_in          board state (In decline / High / Watch)
+#   min_worsening     how far the cause's signal has moved the wrong way since
+#   max_worsening     baseline, in the signal's own unit (see `unit`)
+#   min_base_gmv_wk   seller's baseline weekly GMV, VND million
+#
+# effort              1 = a message from the KAM ... 5 = a multi-team project
+# expected_recovery   share of lost GMV we plan to win back. A planning
+#                     assumption, replaced by measured uplift after each cohort.
+#
+# Everything here is a starting point to rewrite with the owner teams.
 
 price_gap:
-  action: Price-match review and co-funded voucher on top SKUs
+  label: Price gap vs. rivals
+  unit: percentage points above the cheapest comparable listing
   owner: Pricing & Vouchers
-  effort: 2
-  expected_recovery: 0.50
-  first_step: Pull the 20 SKUs with the widest gap vs. the cheapest rival listing; agree a 2-week voucher with the seller.
-  kpi: Price gap on top SKUs back under 3%
+  kpi: Price gap on top 20 SKUs back under 3 pts
+  options:
+    - id: exclusive_bundle
+      name: Platform-exclusive bundles and a reset of hero-SKU prices
+      when: {segment_in: [Mall Flagship, Mall Official], min_worsening: 0.05}
+      why: Brand store with a wide gap; the brand can create SKUs rivals cannot undercut.
+      effort: 3
+      expected_recovery: 0.60
+      seller_commits: Launch 3-5 bundles sold only on the platform; reset list price on the 10 hero SKUs.
+      platform_provides: Brand-day slot, homepage banner for the bundles, bundle set-up support.
+      first_step: Share the SKU-level gap report and agree the bundle list with the brand's e-commerce lead.
+    - id: co_funded_voucher
+      name: Co-funded voucher on the top 20 SKUs for two weeks
+      when: {max_worsening: 0.05}
+      why: Gap is moderate, so a time-boxed voucher closes it without touching list prices.
+      effort: 2
+      expected_recovery: 0.50
+      seller_commits: Fund half of the voucher value on the agreed SKUs.
+      platform_provides: Matching voucher budget and placement in price-led collections.
+      first_step: Pull the 20 SKUs with the widest gap and propose the voucher split.
+    - id: structured_repricing
+      name: Structured repricing within the seller's margin floor
+      when: {}
+      why: Wide gap at a non-brand store; vouchers alone would be too expensive.
+      effort: 3
+      expected_recovery: 0.45
+      seller_commits: Reprice the top 20 SKUs to within 3 pts of the cheapest rival, above an agreed margin floor.
+      platform_provides: Weekly competitor price report and a flash-deal slot to relaunch the repriced SKUs.
+      first_step: Agree the margin floor per SKU with the seller before any price change.
+    - id: competitor_watch
+      role: bridge
+      name: Daily watch on the rival listings causing the gap
+      when: {}
+      why: Rival flash sales often end within days; confirms the gap is structural before money is spent.
+      effort: 1
+      expected_recovery: 0.0
+      seller_commits: None.
+      platform_provides: KAM tracks the five rival listings daily for one week.
+      first_step: Save the rival listings and note their promo end dates.
 
 stock_out:
-  action: Replenishment plan and move hero SKUs into fulfilment-by-platform
+  label: Stock-outs on top SKUs
+  unit: percentage points of top SKUs out of stock
   owner: Fulfilment / Warehouse
-  effort: 3
-  expected_recovery: 0.60
-  first_step: Share a weekly sell-through forecast for the top 30 SKUs; set reorder points with the seller's ops lead.
   kpi: Top-SKU stock-out rate under 5%
+  options:
+    - id: platform_fulfilment
+      name: Move hero SKUs into platform fulfilment with a reorder plan
+      when: {segment_in: [Mall Flagship, Mall Official]}
+      why: Brand store with enough volume to justify holding stock in platform warehouses.
+      effort: 3
+      expected_recovery: 0.60
+      seller_commits: Send 4 weeks of cover for the 30 hero SKUs; share inbound dates.
+      platform_provides: Warehouse slot, inbound booking, weekly sell-through forecast.
+      first_step: Build the 30-SKU sell-through forecast and book an inbound slot.
+    - id: replenishment_plan
+      name: Reorder points and a weekly sell-through forecast
+      when: {}
+      why: Smaller store; the fix is in the seller's own purchasing rhythm.
+      effort: 2
+      expected_recovery: 0.50
+      seller_commits: Set reorder points on the top 30 SKUs and review them weekly with the KAM.
+      platform_provides: Weekly sell-through forecast by SKU.
+      first_step: Share last 8 weeks of sell-through for the top 30 SKUs and agree reorder points.
+    - id: in_stock_redirect
+      role: bridge
+      name: Point traffic to in-stock variants while stock arrives
+      when: {min_worsening: 0.12}
+      why: Severe stock-outs; protects conversion this week while the main fix lands.
+      effort: 1
+      expected_recovery: 0.15
+      seller_commits: Hide or relabel out-of-stock listings; pin in-stock alternatives.
+      platform_provides: Ad budget moved from out-of-stock SKUs to in-stock ones.
+      first_step: List out-of-stock hero SKUs and their nearest in-stock substitutes.
 
 campaign_dropoff:
-  action: Re-enrol in mega-campaign calendar with a joint plan (slots, livestream, ads)
+  label: Dropped out of campaigns
+  unit: percentage points of campaigns joined
   owner: Campaigns, Ads & Livestream
-  effort: 2
-  expected_recovery: 0.55
-  first_step: Walk the seller through the next two campaign briefs; reserve slots and a livestream window.
   kpi: Campaign participation back above 70%
+  options:
+    - id: joint_campaign_plan
+      name: Joint campaign plan with a livestream and ads package
+      when: {min_base_gmv_wk: 250}
+      why: Large store; a full package is worth the extra coordination.
+      effort: 3
+      expected_recovery: 0.60
+      seller_commits: Join the next two mega campaigns with an agreed discount depth and stock.
+      platform_provides: Reserved slots, a livestream window and co-funded ads credit.
+      first_step: Walk the seller through the next two campaign briefs and reserve slots.
+    - id: low_discount_entry
+      name: Low-discount entry through flash-deal slots and a free-shipping threshold
+      when: {segment_in: [Preferred+]}
+      why: Smaller stores usually drop out because deep discounts hurt margin; offer a cheaper way back in.
+      effort: 2
+      expected_recovery: 0.45
+      seller_commits: Put 10 SKUs into flash-deal slots and set a free-shipping threshold.
+      platform_provides: Flash-deal slots and free-shipping subsidy during the campaign.
+      first_step: Ask why the seller stopped joining; if margin, propose the low-discount route.
+    - id: re_enrol
+      name: Re-enrol in the next two mega campaigns with reserved slots
+      when: {}
+      why: Default route back into the campaign calendar.
+      effort: 2
+      expected_recovery: 0.55
+      seller_commits: Join the next two mega campaigns.
+      platform_provides: Reserved campaign slots.
+      first_step: Walk the seller through the next two campaign briefs.
 
 slow_delivery:
-  action: Switch to a faster carrier lane or warehouse closer to demand
+  label: Slower delivery
+  unit: extra days versus baseline
   owner: Logistics
-  effort: 4
-  expected_recovery: 0.40
-  first_step: Compare promised vs. actual delivery days by province; propose a lane change for the slowest regions.
   kpi: Median delivery time back to baseline
+  options:
+    - id: promise_and_prep
+      name: Fix preparation time and the delivery promise
+      when: {max_worsening: 1.2}
+      why: Small slip, usually from slower packing rather than the carrier.
+      effort: 2
+      expected_recovery: 0.30
+      seller_commits: Same-day hand-over for orders before 2 pm; accurate preparation time on listings.
+      platform_provides: Daily late-dispatch report for two weeks.
+      first_step: Compare order-to-hand-over time with baseline to confirm where the delay sits.
+    - id: regional_fulfilment
+      name: Regional platform warehouse for the slowest provinces
+      when: {segment_in: [Mall Flagship, Mall Official]}
+      why: Brand store with volume concentrated in a few far-away provinces.
+      effort: 4
+      expected_recovery: 0.50
+      seller_commits: Stock the top 20 SKUs in the regional warehouse.
+      platform_provides: Regional warehouse slot and inbound support.
+      first_step: Map delivery days by province and pick the two worst regions.
+    - id: carrier_lane_switch
+      name: Faster carrier lane for the slowest provinces
+      when: {}
+      why: Delay sits with the carrier on specific routes.
+      effort: 3
+      expected_recovery: 0.40
+      seller_commits: Switch to the recommended lane for the listed provinces.
+      platform_provides: Carrier performance by province and lane set-up.
+      first_step: Compare promised vs. actual delivery days by province.
 
 rating_decline:
-  action: Review audit and after-sales fix list (packaging, listing accuracy, response time)
+  label: Rating decline
+  unit: stars below baseline
   owner: Key Account Manager + Seller Quality
-  effort: 3
-  expected_recovery: 0.35
-  first_step: Tag the last 200 low-star reviews by theme; agree the top three fixes with the seller.
   kpi: Shop rating back to 4.8+
+  options:
+    - id: service_sla
+      name: Chat-response and returns SLA with a weekly check-in
+      when: {max_worsening: 0.12}
+      why: Mild drop, usually from slower service rather than the product.
+      effort: 2
+      expected_recovery: 0.30
+      seller_commits: Reply to chats within 2 hours; approve valid returns within 24 hours.
+      platform_provides: Weekly service report and chatbot templates.
+      first_step: Pull chat response time and return disputes for the last 4 weeks.
+    - id: quality_programme
+      name: Quality programme on packaging, listing accuracy and dispatch checks
+      when: {min_worsening: 0.20}
+      why: Steep drop; complaints are usually about the product arriving wrong or damaged.
+      effort: 4
+      expected_recovery: 0.45
+      seller_commits: Fix the top three complaint themes and add a dispatch check.
+      platform_provides: Review tagging by theme and a seller-quality specialist.
+      first_step: Tag the last 200 low-star reviews by theme.
+    - id: review_audit
+      name: Review audit and a top-three fix list
+      when: {}
+      why: Default route; find what buyers complain about and fix the biggest three.
+      effort: 3
+      expected_recovery: 0.35
+      seller_commits: Fix the top three complaint themes within a month.
+      platform_provides: Review tagging by theme.
+      first_step: Tag the last 200 low-star reviews by theme.
 
 unclear:
-  action: Deep-dive call with the seller before any intervention
+  label: No single driver
+  unit: ""
   owner: Key Account Manager
-  effort: 1
-  expected_recovery: 0.0
-  first_step: Check external factors (brand-side stock, competitor launch, own-site promos) before acting.
   kpi: Root cause confirmed within one week
+  options:
+    - id: deep_dive
+      name: Deep-dive call with the seller before any intervention
+      when: {}
+      why: None of the five signals explains the drop; the cause is likely outside platform data.
+      effort: 1
+      expected_recovery: 0.0
+      seller_commits: Share brand-side stock, own-site promotions and any channel shift.
+      platform_provides: KAM call and a summary within the week.
+      first_step: Check brand-side stock, competitor launches and own-site promotions before acting.

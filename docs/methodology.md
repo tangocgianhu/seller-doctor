@@ -53,13 +53,38 @@ The split is exact, so there is no residual and no ordering problem. Each seller
 
 ## Prescription
 
-`config/playbook.yaml` maps each cause to an action, owner, effort (1-5), first step, success KPI and a planning recovery share.
+**Secondary cause.** Besides the primary cause, the next most negative contribution is reported as *also watch* if it exceeds 4 log points. A price-gap secondary is dropped when the seller is still cheaper than its rivals.
+
+**Option choice.** `config/playbook.yaml` holds two or three options per cause. Each option has conditions (`when`), a short reason, effort (1-5), a planning recovery share, what the seller commits, what the platform provides and the first step. Conditions can use:
+
+| Condition | Meaning |
+|---|---|
+| `segment_in` | seller segment, e.g. Mall only |
+| `state_in` | triage state |
+| `min_worsening`, `max_worsening` | how far the cause's signal moved the wrong way since baseline |
+| `min_base_gmv_wk` | seller size |
+
+The first option whose conditions all hold is recommended; the last option has no conditions, so every seller gets one. The others are listed as alternatives, marked as fitting or not. Options tagged `role: bridge` are quick parallel actions added next to the main plan.
 
 ```
 GMV at stake (4 wks) = 4 × max(baseline weekly GMV - recent weekly GMV, 0)
-Recoverable          = at stake × recovery share
+Recoverable          = at stake × recovery share of the chosen option
 Priority             = recoverable / effort
 ```
+
+**Action brief.** For the top sellers by priority, `seller_doctor/brief.py` writes a one-page brief: the ask, the situation, the plan, a 30-day timeline (week 3 switches to the best-fitting alternative if the KPI is flat), weekly KPIs and options considered. The weekly GMV target is recent GMV plus the recovery share of the gap.
+
+## Growth mode
+
+For sellers in the Stable state, each of the five levers is compared with the top quartile of peers in the same category × segment (the 75th percentile where higher is better, the 25th where lower is better). The gap is converted into log GMV with the elasticity of that signal summed across traffic, conversion and basket from the diagnosis step:
+
+```
+gain_k   = max(elasticity_k × (target_k - now_k), 0)
+play     = lever with the largest gain
+upside   = recent weekly GMV × (exp(0.5 × gain_play) - 1) × 4
+```
+
+Only one play per seller is sized, and only half of its gap is assumed closed, so levers are not stacked. Full headroom across all levers is capped at +60% and shown for context only. Plays per lever are in `config/growth_plays.yaml`. Because targets come from other sellers, the sizing is an association and should be tested with a holdout before it is relied on.
 
 ## Follow-up
 
@@ -78,4 +103,5 @@ with errors clustered by seller. An event-study version replaces β with one coe
 - Simulated causes are clean and single; real ones overlap.
 - Signals outside the five modelled ones are invisible to the diagnosis.
 - Cox proportional hazards is a simplification; a gradient-boosted survival model or a time-varying Cox model is a natural next step once real data shows where it bends.
+- Option conditions, recovery shares and the growth closure share are planning assumptions.
 - Without random assignment, step 4 relies on parallel trends and should be read with the event-study plot next to it.

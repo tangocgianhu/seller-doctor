@@ -101,17 +101,46 @@ def attribute(adj: pd.DataFrame, coefs: dict[str, pd.Series], recent: tuple[int,
     return contrib
 
 
-def diagnose(adj: pd.DataFrame, score_week: int, min_effect: float = 0.08) -> pd.DataFrame:
+def levels(adj: pd.DataFrame, recent: tuple[int, int]) -> pd.DataFrame:
+    """Baseline and recent level of each operational signal (used in plans and briefs)."""
+    b = adj[adj.week.between(*BASELINE)].groupby("seller_id")[SIGNALS].mean().add_prefix("base_")
+    r = adj[adj.week.between(*recent)].groupby("seller_id")[SIGNALS].mean().add_prefix("now_")
+    return b.join(r)
+
+
+def total_elasticity(coefs: dict[str, pd.Series]) -> pd.Series:
+    """Effect of a one-unit change in each signal on log GMV, summed over the three legs."""
+    out = pd.Series(0.0, index=SIGNALS)
+    for params in coefs.values():
+        for sig, beta in params.items():
+            out[sig] += beta
+    return out
+
+
+def diagnose(adj: pd.DataFrame, score_week: int, min_effect: float = 0.08,
+             min_secondary: float = 0.04, coefs: dict | None = None) -> pd.DataFrame:
+    """Primary cause = most negative signal contribution if it is large enough.
+
+    A second signal that also costs at least `min_secondary` of log GMV is kept
+    as `secondary_cause`, so a brief can say "fix X, and watch Y".
+    """
     recent = (score_week - 3, score_week)
-    coefs = fit_elasticities(adj, upto_week=score_week)
+    coefs = coefs or fit_elasticities(adj, upto_week=score_week)
     tree = decompose(adj, recent)
     contrib = attribute(adj, coefs, recent)
     contrib.columns = [f"c_{c}" for c in contrib.columns]
-    out = tree.join(contrib)
+    out = tree.join(contrib).join(levels(adj, recent))
     cols = [f"c_{s}" for s in SIGNALS]
-    worst = out[cols].idxmin(axis=1).str.removeprefix("c_")
-    worst_val = out[cols].min(axis=1)
-    out["primary_cause"] = np.where(worst_val < -min_effect, worst.map(CAUSE_OF_SIGNAL), "unclear")
+    ranked = np.argsort(out[cols].to_numpy(), axis=1)
+    vals = np.take_along_axis(out[cols].to_numpy(), ranked, axis=1)
+    first = np.array(SIGNALS)[ranked[:, 0]]
+    second = np.array(SIGNALS)[ranked[:, 1]]
+    out["primary_cause"] = np.where(vals[:, 0] < -min_effect, pd.Series(first).map(CAUSE_OF_SIGNAL), "unclear")
+    out["secondary_cause"] = np.where(
+        (vals[:, 0] < -min_effect) & (vals[:, 1] < -min_secondary), pd.Series(second).map(CAUSE_OF_SIGNAL), ""
+    )
+    # a price "gap" only counts if the seller is now dearer than the cheapest rival
+    out.loc[(out.secondary_cause == "price_gap") & (out.now_price_gap <= 0), "secondary_cause"] = ""
     out["explained"] = out[cols].sum(axis=1)
     out["unexplained"] = out["total"] - out["explained"]
     return out.reset_index()

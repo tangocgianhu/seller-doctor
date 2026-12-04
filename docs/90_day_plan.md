@@ -13,7 +13,9 @@ The plan assumes I join the Key Strategic Seller team and run Seller Doctor as a
 ## Days 31-60: pilot with one pod
 
 - Run the triage board weekly for one KAM pod's portfolio, starting in a spreadsheet if that is faster than a pipeline.
-- Draft the playbook with each owner team: action, first step, effort score, success KPI. Keep it to one page.
+- Draft the solution library with each owner team: two or three options per cause, when each applies, what the seller commits, what we provide, effort and success KPI.
+- Use the one-page action brief in real seller calls; note which options sellers accept and which they push back on.
+- Pick five stable sellers from the growth view and agree one growth play with each, with a matched group left as is.
 - Review every flagged seller in the weekly pod meeting; record whether the KAM agreed with the diagnosis and what was done.
 - Agree a small, time-boxed holdout for one low-risk action (for example, a campaign re-enrolment plan) with the team lead.
 - **Output:** pilot log of flags, diagnoses, actions and KAM feedback; diagnosis agreement rate.
@@ -21,6 +23,7 @@ The plan assumes I join the Key Strategic Seller team and run Seller Doctor as a
 ## Days 61-90: measure and decide
 
 - Measure uplift for the pilot action against its holdout; replace the planning recovery share in the playbook.
+- Read the first growth pilots against their comparison group before sizing growth plays across the portfolio.
 - Compare time-to-contact and time-to-action with the pod's previous quarter.
 - Tune thresholds to a false-alarm rate the KAMs accept.
 - Present results and a go / adjust / stop recommendation to the team lead, including what it would take to extend to the full portfolio.

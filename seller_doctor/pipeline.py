@@ -12,8 +12,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from . import brief as B
 from . import diagnose as D
 from . import evaluate as E
+from . import growth as G
 from . import prescribe as P
 from . import triage as T
 from . import viz as V
@@ -57,7 +59,8 @@ def run(cfg: SimConfig | None = None, out: Path = ROOT, make_figures: bool = Tru
     snap["decline_week"] = snap.seller_id.map(events_seen)
 
     # 3. diagnose -----------------------------------------------------------
-    diag = D.diagnose(seen, cfg.score_week)
+    coefs = D.fit_elasticities(seen, upto_week=cfg.score_week)
+    diag = D.diagnose(seen, cfg.score_week, coefs=coefs)
     board = (
         snap.merge(diag, on="seller_id")
         .merge(sellers[["seller_id", "category", "tier", "true_cause"]].rename(columns={"tier": "seller_tier"}), on="seller_id")
@@ -73,6 +76,17 @@ def run(cfg: SimConfig | None = None, out: Path = ROOT, make_figures: bool = Tru
     playbook = P.load_playbook()
     plan = P.prescribe(flagged, playbook)
     plan = plan.merge(flagged[["seller_id", "tier", "primary_cause", "category", "seller_tier"]], on="seller_id")
+    fl = flagged.set_index("seller_id")
+    briefs = {}
+    for pr in plan.to_dict("records"):
+        row = fl.loc[pr["seller_id"]]
+        row = row.copy()
+        row["seller_id"] = pr["seller_id"]
+        briefs[pr["seller_id"]] = B.brief_data(_ns(row), pr, cfg.score_week, _state_label(row))
+
+    # 4b. grow --------------------------------------------------------------
+    plays = G.load_plays()
+    growth = G.headroom(board, D.total_elasticity(coefs), plays)
 
     # 5. follow up ----------------------------------------------------------
     eligible = flagged.loc[flagged.primary_cause != "unclear", "seller_id"].tolist()
@@ -90,7 +104,9 @@ def run(cfg: SimConfig | None = None, out: Path = ROOT, make_figures: bool = Tru
     cols = ["seller_id", "category", "seller_tier", "tier", "risk_12w", "decline_week", "primary_cause",
             "gmv_base_wk", "gmv_recent_wk", "traffic", "conversion", "basket"]
     board.sort_values("risk_12w", ascending=False)[cols].round(4).to_csv(rep / "triage_week40.csv", index=False)
-    plan.to_csv(rep / "action_plan.csv", index=False)
+    P.flat(plan).drop(columns=["tier"]).to_csv(rep / "action_plan.csv", index=False)
+    G.flat(growth).to_csv(rep / "growth_opportunities.csv", index=False)
+    B.write_briefs([briefs[i] for i in plan.seller_id[:12]], rep / "briefs")
     confusion.to_csv(rep / "diagnosis_confusion.csv")
 
     metrics = dict(
@@ -107,6 +123,13 @@ def run(cfg: SimConfig | None = None, out: Path = ROOT, make_figures: bool = Tru
         true_uplift=round(truth, 4),
         treated=len(treated),
         holdout=len(eligible) - len(treated),
+        plan_options=plan.option_id.value_counts().to_dict(),
+        quick_wins=int(((plan.effort <= 2) & (plan.primary_cause != "unclear")).sum()),
+        growth_sellers=len(growth),
+        growth_play_5pct=int((growth.upside_pct >= 0.05).sum()),
+        growth_upside_4w_m=round(float(growth.upside_4w_m.sum()), 1),
+        growth_base_4w_m=round(float(growth.gmv_now_wk.sum() * 4), 1),
+        growth_top_levers=growth.top_lever.value_counts().to_dict(),
     )
 
     if make_figures:
@@ -125,24 +148,33 @@ def run(cfg: SimConfig | None = None, out: Path = ROOT, make_figures: bool = Tru
         info = sellers.set_index("seller_id").loc[ex.seller_id]
         V.seller_waterfall(row, info, D.SIGNALS, fig_dir / "04_seller_diagnosis.png")
         V.cause_mix(flagged, plan, D.CAUSE_LABEL, fig_dir / "05_root_cause_mix.png")
-        V.action_matrix(plan, flagged, playbook, D.CAUSE_LABEL, fig_dir / "06_action_matrix.png")
+        V.action_matrix(plan, D.CAUSE_LABEL, fig_dir / "06_action_matrix.png")
         V.did_figure(sub, treated, es, res, truth, cfg.treat_week, DID_WINDOW, fig_dir / "07_follow_up_uplift.png")
         V.banner(out / "assets" / "social_preview.png")
         V.banner(out / "assets" / "banner.png", size=(12.8, 4.6), title_y=0.6)
         metrics["example_seller"] = ex.seller_id
+        V.growth_headroom(growth, plays, fig_dir / "08_growth_headroom.png")
 
     (rep / "metrics.json").write_text(json.dumps(metrics, indent=2, default=str))
-    _demo_data(seen, board, flagged, plan, playbook, metrics, out / "demo" / "data.js", cfg)
+    _demo_data(seen, board, flagged, plan, briefs, growth, plays, metrics, out / "demo" / "data.js", cfg)
     return metrics
 
 
-def _demo_data(seen, board, flagged, plan, playbook, metrics, path: Path, cfg: SimConfig) -> None:
+def _ns(row: pd.Series):
+    from types import SimpleNamespace
+    return SimpleNamespace(**row.to_dict())
+
+
+def _state_label(row) -> str:
+    if row["tier"] == "In decline":
+        return f"In decline since week {int(row['decline_week'])}"
+    return f"{row['tier']} risk ({round(float(row['risk_12w']) * 100)}% chance of decline in 12 weeks)"
+
+
+def _demo_data(seen, board, flagged, plan, briefs, growth, plays, metrics, path: Path, cfg: SimConfig) -> None:
     """Compact JSON for the static demo page."""
-    series = (
-        seen[seen.seller_id.isin(flagged.seller_id)]
-        .pivot(index="seller_id", columns="week", values="gmv_adj")
-        .round(1)
-    )
+    ids = set(flagged.seller_id) | set(growth.seller_id)
+    series = seen[seen.seller_id.isin(ids)].pivot(index="seller_id", columns="week", values="gmv_adj").round(1)
     p = plan.set_index("seller_id")
     recs = []
     for r in flagged.sort_values("risk_12w", ascending=False).itertuples():
@@ -160,21 +192,33 @@ def _demo_data(seen, board, flagged, plan, playbook, metrics, path: Path, cfg: S
                 legs=dict(traffic=round(r.traffic, 4), conversion=round(r.conversion, 4), basket=round(r.basket, 4)),
                 signals={s: round(float(getattr(r, f"c_{s}")), 4) for s in D.SIGNALS},
                 cause=r.primary_cause,
-                action=a.action,
-                owner=a.owner,
                 effort=int(a.effort),
-                first_step=a.first_step,
-                kpi=a.kpi,
                 stake=float(a.gmv_at_stake_m),
                 rec=float(a.recoverable_m),
+                brief=briefs[r.seller_id],
                 gmv=series.loc[r.seller_id].tolist(),
+            )
+        )
+    grow = []
+    for g in growth.itertuples():
+        grow.append(
+            dict(
+                id=g.seller_id, cat=g.category, seg=g.seller_tier, now=g.gmv_now_wk,
+                up=g.upside_4w_m, up_pct=g.upside_pct, head=g.headroom_pct, lever=g.top_lever,
+                play=g.play, owner=g.owner, effort=int(g.effort), seller_commits=g.seller_commits,
+                platform_provides=g.platform_provides, first_step=g.first_step, kpi=g.kpi,
+                levers={k: dict(now=round(v["now"], 4), target=round(v["target"], 4), gain=round(v["gain"], 4))
+                        for k, v in g.levers.items()},
+                gmv=series.loc[g.seller_id].tolist(),
             )
         )
     payload = dict(
         meta=dict(score_week=cfg.score_week, sellers=metrics["sellers"], c_index=metrics["holdout_c_index"],
                   accuracy=metrics["diagnosis_accuracy"], uplift=metrics["did_uplift"], truth=metrics["true_uplift"]),
         causes=D.CAUSE_LABEL,
+        levers={k: v["label"] for k, v in plays.items()},
         sellers=recs,
+        growth=grow,
     )
     path.parent.mkdir(exist_ok=True)
     path.write_text("// generated by seller_doctor.pipeline - synthetic data\nwindow.SD = " + json.dumps(payload, separators=(",", ":")) + ";\n")

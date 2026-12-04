@@ -16,12 +16,14 @@ A weekly loop with four steps, each with a clear owner:
 
 1. **Triage (Monday).** Every strategic seller is compared with its own seasonally adjusted baseline. A risk model flags sellers likely to fall into a sustained decline within 12 weeks.
 2. **Diagnose.** For each flagged seller, the GMV change is split into traffic, conversion and basket size, and traced to five operational signals: price gap vs. the cheapest rival listing, top-SKU stock-outs, campaign participation, delivery time and rating.
-3. **Prescribe.** A shared playbook maps each cause to an action, the owning team (Pricing & Vouchers, Fulfilment, Campaigns & Ads, Logistics, KAM) and a success KPI. Actions are ranked by GMV at stake per unit of effort.
+3. **Prescribe.** A shared solution library gives two or three options per cause, chosen by the seller's segment, size and severity. Each option names the owning team (Pricing & Vouchers, Fulfilment, Campaigns & Ads, Logistics, KAM), what the seller commits, what the platform provides and a success KPI. The KAM takes a one-page action brief into the seller call. Plans are ranked by recoverable GMV per unit of effort.
+
+For stable sellers, the same data benchmarks each lever against the top quartile of comparable peers and proposes one growth play, so the team also has something to bring to healthy accounts.
 4. **Follow up.** A small random holdout lets us measure what each action actually recovers, and those measurements replace our planning assumptions.
 
 ## What the demo shows
 
-The repository runs the loop on 600 synthetic sellers. On that data the risk model ranks held-out sellers with a concordance of 0.73, the diagnosis recovers the planted cause for 157 of 159 flagged sellers, and the follow-up recovers a planted +35% uplift as +33% (95% CI +26% to +41%). These numbers show the pipeline is sound; they are not forecasts for real sellers.
+The repository runs the loop on 600 synthetic sellers. On that data the risk model ranks held-out sellers with a concordance of 0.73, the diagnosis recovers the planted cause for 157 of 159 flagged sellers, and the follow-up recovers a planted +35% uplift as +33% (95% CI +26% to +41%). The plans cover VND 9.8bn of the VND 18.9bn at stake per four weeks, and growth plays for 422 stable sellers are sized at VND 18.4bn (+12%), both on planning assumptions to be replaced by measured results. These numbers show the pipeline is sound; they are not forecasts for real sellers.
 
 ## What I would need
 

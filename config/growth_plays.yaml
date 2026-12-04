@@ -1,0 +1,56 @@
+# Growth plays for stable sellers
+#
+# Growth mode compares each stable seller with the top quartile of its peers
+# (same category and segment) on the five levers below. The lever with the most
+# GMV upside gets the play listed here. Upside is sized with within-seller
+# elasticities, i.e. an association, so every play starts as a small pilot.
+
+campaign_rate:
+  label: Campaign participation
+  play: Mega-campaign growth plan with ads and livestream
+  owner: Campaigns, Ads & Livestream
+  effort: 2
+  seller_commits: Join every mega campaign in the next quarter with agreed stock and discount depth.
+  platform_provides: Priority slots, co-funded ads credit and one livestream per campaign.
+  first_step: Show the seller its campaign participation against the top quartile of its peers.
+  kpi: Campaign participation at or above the peer top quartile
+
+price_gap:
+  label: Price competitiveness
+  play: Price-competitiveness programme on hero SKUs
+  owner: Pricing & Vouchers
+  effort: 3
+  seller_commits: Keep the 20 hero SKUs within 2 pts of the cheapest comparable listing.
+  platform_provides: Weekly competitor price report and "best price" badge eligibility.
+  first_step: Share the hero-SKU price gap report against the peer top quartile.
+  kpi: Hero-SKU price gap at or below the peer top quartile
+
+oos_rate:
+  label: In-stock rate
+  play: Always-in-stock programme with platform fulfilment
+  owner: Fulfilment / Warehouse
+  effort: 3
+  seller_commits: Hold 4 weeks of cover on hero SKUs, in platform fulfilment where possible.
+  platform_provides: Sell-through forecast and warehouse slot.
+  first_step: Show lost sessions on out-of-stock SKUs over the last 4 weeks.
+  kpi: Hero-SKU stock-out rate at or below the peer top quartile
+
+ship_days:
+  label: Delivery speed
+  play: Fast-delivery upgrade for the top provinces
+  owner: Logistics
+  effort: 3
+  seller_commits: Move to the faster lane or regional stock for the top provinces.
+  platform_provides: Carrier performance by province and fast-delivery badge eligibility.
+  first_step: Map delivery days by province against peers.
+  kpi: Median delivery days at or below the peer top quartile
+
+rating:
+  label: Rating
+  play: Service-excellence programme
+  owner: Key Account Manager + Seller Quality
+  effort: 2
+  seller_commits: Fix the top two complaint themes; reply to chats within 2 hours.
+  platform_provides: Review tagging and service benchmarks.
+  first_step: Tag recent low-star reviews and share the peer benchmark.
+  kpi: Shop rating at or above the peer top quartile

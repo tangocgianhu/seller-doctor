@@ -307,11 +307,10 @@ def cause_mix(flagged: pd.DataFrame, plan: pd.DataFrame, labels: dict, path: Pat
 
 
 # ---------------------------------------------------------------- 06 matrix
-def action_matrix(plan: pd.DataFrame, flagged: pd.DataFrame, playbook: dict, labels: dict, path: Path) -> None:
+def action_matrix(plan: pd.DataFrame, labels: dict, path: Path) -> None:
     p = plan.copy()
     p = p[p.primary_cause != "unclear"]
-    g = p.groupby("primary_cause").agg(n=("seller_id", "size"), rec=("recoverable_m", "sum"))
-    g["effort"] = [playbook[c]["effort"] for c in g.index]
+    g = p.groupby("primary_cause").agg(n=("seller_id", "size"), rec=("recoverable_m", "sum"), effort=("effort", "mean"))
     fig, ax = plt.subplots(figsize=(11, 6.4))
     fig.subplots_adjust(left=0.09, right=0.93, top=0.78, bottom=0.17)
     ymax = g.rec.max() * 1.35
@@ -321,7 +320,7 @@ def action_matrix(plan: pd.DataFrame, flagged: pd.DataFrame, playbook: dict, lab
     jitter = {c: 0 for c in g.index}
     seen = {}
     for c in g.index:
-        e = g.loc[c, "effort"]
+        e = round(g.loc[c, "effort"])
         jitter[c] = 0.13 * seen.get(e, 0) * (1 if seen.get(e, 0) % 2 else -1)
         seen[e] = seen.get(e, 0) + 1
     for c, r in g.iterrows():
@@ -337,11 +336,65 @@ def action_matrix(plan: pd.DataFrame, flagged: pd.DataFrame, playbook: dict, lab
     ax.set_xlabel("Effort")
     ax.set_ylabel("Recoverable GMV per 4 weeks (VND)")
     ax.yaxis.set_major_formatter(mpl.ticker.FuncFormatter(lambda v, _: f"{v / 1000:g}bn" if v else "0"))
+    quick = set(g.index[g.effort <= 2.5])
+    if quick == {"stock_out", "campaign_dropoff"} and g.rec.idxmax() == "price_gap":
+        title = "Stock-out and campaign fixes are the quick wins; price gaps are worth the most"
+    else:
+        title = "Recoverable GMV against effort, by root cause"
     frame(
         fig,
-        "Start with pricing and campaigns: the most GMV back for the least effort",
-        "Each bubble is one playbook action; size = number of sellers it applies to.",
-        note="Recoverable = at-stake GMV x planning recovery share in config/playbook.yaml",
+        title,
+        "Each bubble is one root cause; x = average effort of the options chosen for its sellers, size = number of sellers.",
+        note="Recoverable = at-stake GMV x recovery share of the chosen option in config/playbook.yaml",
+    )
+    save(fig, path)
+
+
+# ---------------------------------------------------------------- 08 growth
+LEVER_COLOR = {"price_gap": BLUE, "oos_rate": ORANGE, "campaign_rate": AQUA, "ship_days": YELLOW, "rating": MAGENTA}
+
+
+def growth_headroom(growth: pd.DataFrame, plays: dict, path: Path, top_n: int = 12) -> None:
+    lever_up = {k: 0.0 for k in LEVER_COLOR}
+    lever_n = growth.top_lever.value_counts()
+    for r in growth.itertuples():
+        lever_up[r.top_lever] += r.upside_4w_m
+    L = pd.Series(lever_up).sort_values()
+    top = growth.head(top_n).iloc[::-1]
+
+    fig = plt.figure(figsize=(11, 6.4))
+    gs = fig.add_gridspec(1, 2, wspace=0.95, left=0.19, right=0.95, top=0.76, bottom=0.14, width_ratios=[0.85, 1])
+    a1, a2 = fig.add_subplot(gs[0]), fig.add_subplot(gs[1])
+    y = np.arange(len(L))
+    a1.barh(y, L.values, color=[LEVER_COLOR[k] for k in L.index], height=0.58)
+    a1.set_yticks(y)
+    a1.set_yticklabels([plays[k]["label"] for k in L.index], color=INK, fontsize=10.5)
+    m = L.max()
+    for yi, k in zip(y, L.index):
+        n = int(lever_n.get(k, 0))
+        a1.text(L[k] + m * 0.02, yi, f"{_vnd(L[k])} · {n} sellers", va="center", fontsize=9.5)
+    a1.set_xlim(0, m * 1.9)
+    a1.set_title("Planned upside per 4 weeks (VND)")
+
+    y2 = np.arange(len(top))
+    a2.barh(y2, top.upside_4w_m, color=[LEVER_COLOR[k] for k in top.top_lever], height=0.58)
+    a2.set_yticks(y2)
+    a2.set_yticklabels([f"{r.seller_id}  {r.category} · {r.seller_tier.replace('Mall ', '')}" for r in top.itertuples()], fontsize=9.5, color=INK)
+    m2 = top.upside_4w_m.max()
+    for yi, r in zip(y2, top.itertuples()):
+        a2.text(r.upside_4w_m + m2 * 0.02, yi, f"{_vnd(r.upside_4w_m)} ({r.upside_pct * 100:+.0f}%)", va="center", fontsize=9.5)
+    a2.set_xlim(0, m2 * 1.45)
+    a2.set_title(f"Top {top_n} sellers by planned upside")
+    for ax in (a1, a2):
+        ax.grid(axis="y", visible=False)
+        ax.grid(axis="x", color=GRID)
+        ax.xaxis.set_major_formatter(mpl.ticker.FuncFormatter(lambda v, _: f"{v / 1000:g}bn" if v >= 1000 else (f"{v:g}m" if v else "0")))
+    best = L.index[-1]
+    frame(
+        fig,
+        f"Growth mode: {plays[best]['label'].lower()} is the biggest lever among healthy sellers",
+        f"One play per stable seller on its biggest gap to the top quartile of its peers (same category and segment).",
+        note="Plays planned to close half the gap; sized with within-seller elasticities, to be tested in a pilot",
     )
     save(fig, path)
 
