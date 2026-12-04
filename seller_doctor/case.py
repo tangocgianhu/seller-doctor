@@ -1,4 +1,4 @@
-"""Case study data: one seller followed from the Monday flag to the results review.
+"""Simulated case data: one seller followed from the Monday flag to the results review.
 
 Everything here is read from the same synthetic run as the rest of the repo:
 the week-40 board, the plan and brief, the post-launch panel (treated sellers

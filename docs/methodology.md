@@ -63,8 +63,10 @@ The split is exact, so there is no residual and no ordering problem. Each seller
 | `state_in` | triage state |
 | `min_worsening`, `max_worsening` | how far the cause's signal moved the wrong way since baseline |
 | `min_base_gmv_wk` | seller size |
+| `max_oos_now` | current top-SKU stock-out rate, e.g. no Brand Day while stock is short |
+| `traffic_led` | the loss is in traffic (≤ -10 log points) while conversion holds (≥ -5) |
 
-The first option whose conditions all hold is recommended; the last option has no conditions, so every seller gets one. The others are listed as alternatives, marked as fitting or not. Options tagged `role: bridge` are quick parallel actions added next to the main plan.
+The first option whose conditions all hold is recommended; the last option has no conditions, so every seller gets one. The others are listed as alternatives, marked as fitting or not. Options tagged `role: bridge` are quick parallel actions added next to the main plan. The co-funded ads bridge uses `traffic_led`: paid traffic is only worth buying when shoppers who arrive still convert. Exposure is always bought through labelled ads and placements; search and recommendation ranking are not touched.
 
 ```
 GMV at stake (4 wks) = 4 × max(baseline weekly GMV - recent weekly GMV, 0)
@@ -84,7 +86,7 @@ play     = lever with the largest gain
 upside   = recent weekly GMV × (exp(0.5 × gain_play) - 1) × 4
 ```
 
-Only one play per seller is sized, and only half of its gap is assumed closed, so levers are not stacked. Full headroom across all levers is capped at +60% and shown for context only. Plays per lever are in `config/growth_plays.yaml`. Because targets come from other sellers, the sizing is an association and should be tested with a holdout before it is relied on.
+Only one play per seller is sized, and only half of its gap is assumed closed, so levers are not stacked. Full headroom across all levers is capped at +60% and shown for context only. Plays per lever are in `config/growth_plays.yaml`; a lever can have variants for specific sellers, such as a Brand Day instead of the standard campaign plan for large flagship stores. Because targets come from other sellers, the sizing is an association and should be tested with a holdout before it is relied on.
 
 ## Follow-up
 

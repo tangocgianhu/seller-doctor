@@ -1,4 +1,9 @@
 (function () {
+  if (!window.SD || !window.SD.growth) {
+    document.querySelector("main").insertAdjacentHTML("afterbegin",
+      '<p style="padding:24px 0">The data file is out of date in your browser cache. Please reload the page (Cmd+Shift+R).</p>');
+    return;
+  }
   const D = window.SD, S = D.sellers, G = D.growth, C = D.causes, LV = D.levers;
   const TIERS = [["In decline", "--s-decline"], ["High", "--s-high"], ["Watch", "--s-watch"]];
   const tierVar = Object.fromEntries(TIERS);
