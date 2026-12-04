@@ -59,7 +59,7 @@ def headroom(board: pd.DataFrame, elasticity: pd.Series, plays: dict, states=("S
         top = max(levers, key=lambda k: levers[k]["gain"])
         plan_gain = CLOSURE * min(levers[top]["gain"], MAX_GAIN)
         upside = float(r.gmv_recent_wk) * np.expm1(plan_gain) * 4
-        p = plays[top]
+        p = _variant(plays[top], r)
         rows.append(
             dict(
                 seller_id=r.seller_id,
@@ -83,6 +83,18 @@ def headroom(board: pd.DataFrame, elasticity: pd.Series, plays: dict, states=("S
         )
     out = pd.DataFrame(rows)
     return out.sort_values("upside_4w_m", ascending=False).reset_index(drop=True)
+
+
+def _variant(play: dict, r) -> dict:
+    """A lever can have variants for specific sellers, e.g. a Brand Day for large flagship stores."""
+    for v in play.get("variants", []):
+        w = v.get("when", {})
+        if "segment_in" in w and r.seller_tier not in w["segment_in"]:
+            continue
+        if "min_gmv_now_wk" in w and float(r.gmv_recent_wk) < w["min_gmv_now_wk"]:
+            continue
+        return {**play, **{k: x for k, x in v.items() if k != "when"}}
+    return play
 
 
 def flat(g: pd.DataFrame) -> pd.DataFrame:

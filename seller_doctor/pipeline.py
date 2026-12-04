@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 
 from . import brief as B
+from . import case as CS
 from . import diagnose as D
 from . import evaluate as E
 from . import growth as G
@@ -157,6 +158,10 @@ def run(cfg: SimConfig | None = None, out: Path = ROOT, make_figures: bool = Tru
 
     (rep / "metrics.json").write_text(json.dumps(metrics, indent=2, default=str))
     _demo_data(seen, board, flagged, plan, briefs, growth, plays, metrics, out / "demo" / "data.js", cfg)
+    case_id = metrics.get("example_seller") or plan[plan.seller_id.isin(treated)].seller_id.iloc[0]
+    case = CS.build_case(case_id, panel, weekly, sellers, board, flagged, plan, briefs, growth, treated,
+                         eligible, metrics, playbook, cfg)
+    CS.write(case, out / "demo" / "case_data.js")
     return metrics
 
 
